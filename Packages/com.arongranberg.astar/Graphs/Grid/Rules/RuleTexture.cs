@@ -4,7 +4,8 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 
-namespace Pathfinding.Graphs.Grid.Rules {
+namespace Pathfinding.Graphs.Grid.Rules
+{
 	using Pathfinding.Jobs;
 
 	/// <summary>
@@ -21,7 +22,8 @@ namespace Pathfinding.Graphs.Grid.Rules {
 	/// See: grid-rules (view in online documentation for working links)
 	/// </summary>
 	[Pathfinding.Util.Preserve]
-	public class RuleTexture : GridGraphRule {
+	public class RuleTexture : GridGraphRule
+	{
 		public Texture2D texture;
 
 		public ChannelUse[] channels = new ChannelUse[4];
@@ -32,14 +34,17 @@ namespace Pathfinding.Graphs.Grid.Rules {
 
 		NativeArray<int> colors;
 
-		public enum ScalingMode {
+		public enum ScalingMode
+		{
 			FixedScale,
 			StretchToFitGraph,
 		}
 
-		public override int Hash {
-			get {
-				var h = base.Hash ^ (texture != null ? (31 * texture.GetInstanceID()) ^ (int)texture.updateCount : 0);
+		public override int Hash
+		{
+			get
+			{
+				var h = base.Hash ^ (texture != null ? (31 * texture.GetEntityId().GetHashCode()) ^ (int)texture.updateCount : 0);
 #if UNITY_EDITOR
 				if (texture != null) h ^= (int)texture.imageContentsHash.GetHashCode();
 #endif
@@ -47,7 +52,8 @@ namespace Pathfinding.Graphs.Grid.Rules {
 			}
 		}
 
-		public enum ChannelUse {
+		public enum ChannelUse
+		{
 			None,
 			/// <summary>Penalty goes from 0 to channelScale depending on the channel value</summary>
 			Penalty,
@@ -59,10 +65,12 @@ namespace Pathfinding.Graphs.Grid.Rules {
 			Walkable,
 		}
 
-		public override void Register (GridGraphRules rules) {
+		public override void Register(GridGraphRules rules)
+		{
 			if (texture == null) return;
 
-			if (!texture.isReadable) {
+			if (!texture.isReadable)
+			{
 				Debug.LogError("Texture for the texture rule on a grid graph is not marked as readable.", texture);
 				return;
 			}
@@ -76,7 +84,8 @@ namespace Pathfinding.Graphs.Grid.Rules {
 			float4 channelPenaltiesCombined = float4.zero;
 			bool4 channelDeterminesWalkability = false;
 			float4 channelPositionScalesCombined = float4.zero;
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < 4; i++)
+			{
 				channelPenaltiesCombined[i] = channels[i] == ChannelUse.Penalty || channels[i] == ChannelUse.WalkablePenalty ? channelScales[i] : 0;
 				channelDeterminesWalkability[i] = channels[i] == ChannelUse.Walkable || channels[i] == ChannelUse.WalkablePenalty;
 				channelPositionScalesCombined[i] = channels[i] == ChannelUse.Position ? channelScales[i] : 0;
@@ -85,42 +94,49 @@ namespace Pathfinding.Graphs.Grid.Rules {
 			channelPositionScalesCombined /= 255.0f;
 			channelPenaltiesCombined /= 255.0f;
 
-			if (math.any(channelPositionScalesCombined)) {
-				rules.AddJobSystemPass(Pass.BeforeCollision, context => {
-					new JobTexturePosition {
+			if (math.any(channelPositionScalesCombined))
+			{
+				rules.AddJobSystemPass(Pass.BeforeCollision, context =>
+				{
+					new JobTexturePosition
+					{
 						colorData = colors,
 						nodePositions = context.data.nodes.positions,
 						nodeNormals = context.data.nodes.normals,
 						bounds = context.data.nodes.bounds,
 						colorDataSize = textureSize,
-						scale = scalingMode == ScalingMode.FixedScale ? 1.0f/math.max(0.01f, nodesPerPixel) : textureSize / new float2(context.graph.width, context.graph.depth),
+						scale = scalingMode == ScalingMode.FixedScale ? 1.0f / math.max(0.01f, nodesPerPixel) : textureSize / new float2(context.graph.width, context.graph.depth),
 						channelPositionScale = channelPositionScalesCombined,
 						graphToWorld = context.data.transform.matrix,
 					}.Schedule(context.tracker);
 				});
 			}
 
-			rules.AddJobSystemPass(Pass.BeforeConnections, context => {
-				new JobTexturePenalty {
+			rules.AddJobSystemPass(Pass.BeforeConnections, context =>
+			{
+				new JobTexturePenalty
+				{
 					colorData = colors,
 					penalty = context.data.nodes.penalties,
 					walkable = context.data.nodes.walkable,
 					nodeNormals = context.data.nodes.normals,
 					bounds = context.data.nodes.bounds,
 					colorDataSize = textureSize,
-					scale = scalingMode == ScalingMode.FixedScale ? 1.0f/math.max(0.01f, nodesPerPixel) : textureSize / new float2(context.graph.width, context.graph.depth),
+					scale = scalingMode == ScalingMode.FixedScale ? 1.0f / math.max(0.01f, nodesPerPixel) : textureSize / new float2(context.graph.width, context.graph.depth),
 					channelPenalties = channelPenaltiesCombined,
 					channelDeterminesWalkability = channelDeterminesWalkability,
 				}.Schedule(context.tracker);
 			});
 		}
 
-		public override void DisposeUnmanagedData () {
+		public override void DisposeUnmanagedData()
+		{
 			if (colors.IsCreated) colors.Dispose();
 		}
 
 		[BurstCompile]
-		public struct JobTexturePosition : IJob, GridIterationUtilities.INodeModifier {
+		public struct JobTexturePosition : IJob, GridIterationUtilities.INodeModifier
+		{
 			[ReadOnly]
 			public NativeArray<int> colorData;
 			[WriteOnly]
@@ -134,10 +150,11 @@ namespace Pathfinding.Graphs.Grid.Rules {
 			public float2 scale;
 			public float4 channelPositionScale;
 
-			public void ModifyNode (int dataIndex, int dataX, int dataLayer, int dataZ) {
+			public void ModifyNode(int dataIndex, int dataX, int dataLayer, int dataZ)
+			{
 				var offset = bounds.min.xz;
 				int2 colorPos = math.clamp((int2)math.round((new float2(dataX, dataZ) + offset) * scale), int2.zero, colorDataSize - new int2(1, 1));
-				int colorIndex = colorPos.y*colorDataSize.x + colorPos.x;
+				int colorIndex = colorPos.y * colorDataSize.x + colorPos.x;
 
 				int4 color = new int4((colorData[colorIndex] >> 0) & 0xFF, (colorData[colorIndex] >> 8) & 0xFF, (colorData[colorIndex] >> 16) & 0xFF, (colorData[colorIndex] >> 24) & 0xFF);
 
@@ -146,13 +163,15 @@ namespace Pathfinding.Graphs.Grid.Rules {
 				nodePositions[dataIndex] = graphToWorld.MultiplyPoint3x4(new Vector3((bounds.min.x + dataX) + 0.5f, y, (bounds.min.z + dataZ) + 0.5f));
 			}
 
-			public void Execute () {
+			public void Execute()
+			{
 				GridIterationUtilities.ForEachNode(bounds.size, nodeNormals, ref this);
 			}
 		}
 
 		[BurstCompile]
-		public struct JobTexturePenalty : IJob, GridIterationUtilities.INodeModifier {
+		public struct JobTexturePenalty : IJob, GridIterationUtilities.INodeModifier
+		{
 			[ReadOnly]
 			public NativeArray<int> colorData;
 			public NativeArray<uint> penalty;
@@ -166,10 +185,11 @@ namespace Pathfinding.Graphs.Grid.Rules {
 			public float4 channelPenalties;
 			public bool4 channelDeterminesWalkability;
 
-			public void ModifyNode (int dataIndex, int dataX, int dataLayer, int dataZ) {
+			public void ModifyNode(int dataIndex, int dataX, int dataLayer, int dataZ)
+			{
 				var offset = bounds.min.xz;
 				int2 colorPos = math.clamp((int2)math.round((new float2(dataX, dataZ) + offset) * scale), int2.zero, colorDataSize - new int2(1, 1));
-				int colorIndex = colorPos.y*colorDataSize.x + colorPos.x;
+				int colorIndex = colorPos.y * colorDataSize.x + colorPos.x;
 
 				int4 color = new int4((colorData[colorIndex] >> 0) & 0xFF, (colorData[colorIndex] >> 8) & 0xFF, (colorData[colorIndex] >> 16) & 0xFF, (colorData[colorIndex] >> 24) & 0xFF);
 
@@ -177,7 +197,8 @@ namespace Pathfinding.Graphs.Grid.Rules {
 				walkable[dataIndex] = walkable[dataIndex] & !math.any(channelDeterminesWalkability & (color == 0));
 			}
 
-			public void Execute () {
+			public void Execute()
+			{
 				GridIterationUtilities.ForEachNode(bounds.size, nodeNormals, ref this);
 			}
 		}

@@ -11,6 +11,7 @@ namespace Pathfinding.Drawing {
 	public class AlineURPRenderPassFeature : ScriptableRendererFeature {
 		/// <summary>Custom Universal Render Pipeline Render Pass for ALINE</summary>
 		public class AlineURPRenderPass : ScriptableRenderPass {
+#if !UNITY_6000_6_OR_NEWER
 			/// <summary>This method is called before executing the render pass</summary>
 #if MODULE_RENDER_PIPELINES_UNIVERSAL_17_0_0_OR_NEWER
 			[System.Obsolete]
@@ -24,6 +25,7 @@ namespace Pathfinding.Drawing {
 			public override void Execute (ScriptableRenderContext context, ref RenderingData renderingData) {
 				DrawingManager.instance.ExecuteCustomRenderPass(context, renderingData.cameraData.camera);
 			}
+#endif
 
 			public AlineURPRenderPass() : base() {
 				profilingSampler = new ProfilingSampler("ALINE");
