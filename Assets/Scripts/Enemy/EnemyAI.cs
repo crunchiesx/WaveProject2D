@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
-using Pathfinding;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -24,26 +24,19 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private Transform hitPoint;
 
     private Transform target;
-    private AIPath enemyPath;
-    private AIDestinationSetter enemyDestinationSetter;
+    private NavMeshAgent enemyAgent;
     private bool isAttacking;
     private Damageable enemyDamageable;
+    private float destinationUpdateTimer = 0.5f;
 
     private void Awake()
     {
-        enemyPath = GetComponent<AIPath>();
-        enemyDestinationSetter = GetComponent<AIDestinationSetter>();
+        enemyAgent = GetComponent<NavMeshAgent>();
         enemyDamageable = GetComponent<Damageable>();
     }
 
     private void Start()
     {
-        if (GameManager.Instance.IsGamePlaying())
-        {
-            enemyDestinationSetter.target = target;
-        }
-
-
         enemyDamageable.OnDeath += EnemyDamageable_OnDeath;
 
         GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
@@ -53,13 +46,21 @@ public class EnemyAI : MonoBehaviour
     {
         if (GameManager.Instance.IsGameOver())
         {
-            enemyPath.isStopped = true;
+            enemyAgent.isStopped = true;
         }
     }
 
     private void Update()
     {
-        if (enemyPath.reachedDestination)
+        destinationUpdateTimer -= Time.deltaTime;
+
+        if (GameManager.Instance.IsGamePlaying() && target != null && destinationUpdateTimer <= 0)
+        {
+            enemyAgent.SetDestination(target.position);
+            destinationUpdateTimer = 0.5f;
+        }
+
+        if (enemyAgent.remainingDistance <= enemyAgent.stoppingDistance && !enemyAgent.pathPending)
         {
             if (!isAttacking)
             {
@@ -71,13 +72,13 @@ public class EnemyAI : MonoBehaviour
     private IEnumerator AttackTarget()
     {
         isAttacking = true;
-        enemyPath.isStopped = true;
+        enemyAgent.isStopped = true;
         OnEnemyAttack?.Invoke(this, EventArgs.Empty);
 
         yield return new WaitForSeconds(attackCooldown);
 
         isAttacking = false;
-        enemyPath.isStopped = false;
+        enemyAgent.isStopped = false;
     }
 
     public void AttackTargetBox()
