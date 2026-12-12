@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="andywiecko.BurstTriangulator.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="AstarPackageToolsEditor.csproj" />
+  <Project Path="Drawing.csproj" />
+  <Project Path="PackageTools.csproj" />
 </Solution>
