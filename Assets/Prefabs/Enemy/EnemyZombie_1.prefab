@@ -48,6 +48,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyAI: {fileID: 8644303992289613740}
   damageable: {fileID: 257723454426013299}
+  walkFrames:
+  - {fileID: -5782521184205631276, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425001, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425002, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425003, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425004, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425005, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425006, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
+  - {fileID: 3271854301900425007, guid: 64c4ed77e633fd146a49d4d8c3373d5b, type: 3}
 --- !u!212 &1303063349849941442
 SpriteRenderer:
   serializedVersion: 3
