@@ -37,7 +37,7 @@ AnimationClip:
     - time: 0.4375
       value: {fileID: 5730782896355447762, guid: 0fa6901a1fec45b2a6d5a0c2bc994d1d, type: 3}
     attribute: m_Sprite
-    path:
+    path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -57,6 +57,7 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     pptrCurveMapping:
     - {fileID: 5528291826934416245, guid: 0fa6901a1fec45b2a6d5a0c2bc994d1d, type: 3}
     - {fileID: 5459311402670174570, guid: 0fa6901a1fec45b2a6d5a0c2bc994d1d, type: 3}

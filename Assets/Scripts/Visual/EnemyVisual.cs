@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class EnemyVisual : MonoBehaviour
 {
+    private static readonly int ENEMY_MOVEMENT_HASH = Animator.StringToHash("Movement");
     private static readonly int ENEMY_HIT_HASH = Animator.StringToHash("Hit");
     private static readonly int ENEMY_ATTACK_HASH = Animator.StringToHash("Attack");
     private static readonly int ENEMY_DEATH_HASH = Animator.StringToHash("Death");
@@ -25,8 +26,15 @@ public class EnemyVisual : MonoBehaviour
         damageable.OnDeath += Damageable_OnDeath;
         enemyAI.OnEnemyAttack += EnemyAI_OnEnemyAttack;
     }
+
+    private void Update()
+    {
+        animator.SetBool(ENEMY_MOVEMENT_HASH, enemyAI.IsMoving());
+    }
+
     private void Damageable_OnHealthChanged(object sender, EventArgs e)
     {
+        if (damageable.IsDead()) return;
         animator.SetTrigger(ENEMY_HIT_HASH);
     }
 
@@ -37,11 +45,12 @@ public class EnemyVisual : MonoBehaviour
 
     private void Damageable_OnDeath(object sender, EventArgs e)
     {
+        sprite.sortingOrder = 0;
+        animator.ResetTrigger(ENEMY_HIT_HASH);
+        animator.ResetTrigger(ENEMY_ATTACK_HASH);
         animator.SetTrigger(ENEMY_DEATH_HASH);
     }
 
-    public void OnAnimationHit()
-    {
-        enemyAI.AttackTargetBox();
-    }
+    public void OnAnimationHit() => enemyAI.AttackTargetBox();
+    public void OnAnimationDeath() => enemyAI.DestroyEnemy();
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using NavMeshPlus.Extensions;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -25,9 +26,11 @@ public class EnemyAI : MonoBehaviour
 
     private Transform target;
     private NavMeshAgent enemyAgent;
-    private bool isAttacking;
     private Damageable enemyDamageable;
+
     private float destinationUpdateTimer = 0.5f;
+
+    private bool isAttacking;
 
     private void Awake()
     {
@@ -42,9 +45,17 @@ public class EnemyAI : MonoBehaviour
         GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
     }
 
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnStateChanged -= GameManager_OnStateChanged;
+        }
+    }
+
     private void GameManager_OnStateChanged(object sender, EventArgs e)
     {
-        if (GameManager.Instance.IsGameOver())
+        if (GameManager.Instance.IsGameOver() && enemyAgent.isOnNavMesh)
         {
             enemyAgent.isStopped = true;
         }
@@ -81,8 +92,39 @@ public class EnemyAI : MonoBehaviour
         enemyAgent.isStopped = false;
     }
 
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(hitPoint.position, attackCircle);
+    }
+
+    private void EnemyDamageable_OnDeath(object sender, EventArgs e)
+    {
+        StopAllCoroutines();
+
+        if (TryGetComponent(out AgentOverride2d navigation))
+        {
+            navigation.StopAllCoroutines();
+            navigation.enabled = false;
+        }
+        enemyAgent.enabled = false;
+
+        GetComponent<Collider2D>().enabled = false;
+        GetComponent<Rigidbody2D>().simulated = false;
+
+        GameManager.Instance.AddEnemyKilled();
+
+        int randomTimeToSpawn = UnityEngine.Random.Range(lootSpawnMin, lootSpawnMax + 1);
+        SpawnManager.Instance.SpawnLoot(randomTimeToSpawn, lootSpawnChance, transform.position);
+        SpawnManager.Instance.RemoveEnemyFromList(transform);
+
+        enabled = false;
+    }
+
     public void AttackTargetBox()
     {
+        if (enemyDamageable.IsDead()) return;
+
         Collider2D[] targets = Physics2D.OverlapCircleAll(hitPoint.position, attackCircle, targetMask);
 
         foreach (Collider2D target in targets)
@@ -93,22 +135,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(hitPoint.position, attackCircle);
-    }
-
     public void SetTarget(Transform target) => this.target = target;
-
-    private void EnemyDamageable_OnDeath(object sender, EventArgs e)
-    {
-        GameManager.Instance.AddEnemyKilled();
-
-        int randomTimeToSpawn = UnityEngine.Random.Range(lootSpawnMin, lootSpawnMax + 1);
-        SpawnManager.Instance.SpawnLoot(randomTimeToSpawn, lootSpawnChance, transform.position);
-        SpawnManager.Instance.RemoveEnemyFromList(transform);
-
-        Destroy(gameObject);
-    }
+    public bool IsMoving() => enemyAgent.isActiveAndEnabled && enemyAgent.velocity.sqrMagnitude > 0.01f;
+    public void DestroyEnemy() => Destroy(gameObject);
 }
