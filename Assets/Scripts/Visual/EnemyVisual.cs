@@ -3,8 +3,9 @@ using UnityEngine;
 
 public class EnemyVisual : MonoBehaviour
 {
-    private const string ENEMY_HIT = "Hit";
-    private const string ENEMY_ATTACK = "Attack";
+    private static readonly int ENEMY_HIT_HASH = Animator.StringToHash("Hit");
+    private static readonly int ENEMY_ATTACK_HASH = Animator.StringToHash("Attack");
+    private static readonly int ENEMY_DEATH_HASH = Animator.StringToHash("Death");
 
     [SerializeField] private EnemyAI enemyAI;
     [SerializeField] private Damageable damageable;
@@ -21,16 +22,22 @@ public class EnemyVisual : MonoBehaviour
     private void Start()
     {
         damageable.OnHealthChanged += Damageable_OnHealthChanged;
+        damageable.OnDeath += Damageable_OnDeath;
         enemyAI.OnEnemyAttack += EnemyAI_OnEnemyAttack;
     }
     private void Damageable_OnHealthChanged(object sender, EventArgs e)
     {
-        animator.SetTrigger(ENEMY_HIT);
+        animator.SetTrigger(ENEMY_HIT_HASH);
     }
 
     private void EnemyAI_OnEnemyAttack(object sender, EventArgs e)
     {
-        animator.SetTrigger(ENEMY_ATTACK);
+        animator.SetTrigger(ENEMY_ATTACK_HASH);
+    }
+
+    private void Damageable_OnDeath(object sender, EventArgs e)
+    {
+        animator.SetTrigger(ENEMY_DEATH_HASH);
     }
 
     public void OnAnimationHit()

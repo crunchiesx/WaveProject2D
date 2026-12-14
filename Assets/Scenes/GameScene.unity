@@ -16948,6 +16948,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 113125009}
     m_Modifications:
+    - target: {fileID: 1094427949430651751, guid: 3e608b604be1d6e4685ba8c96ad17935, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.23900001
+      objectReference: {fileID: 0}
     - target: {fileID: 4035548666082257454, guid: 3e608b604be1d6e4685ba8c96ad17935, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.18
@@ -17000,6 +17004,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: cb50a9c0bc607ed4ebb38bd11c2d0090, type: 2}
+    - target: {fileID: 8428837587049205445, guid: 3e608b604be1d6e4685ba8c96ad17935, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.246
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18275,6 +18283,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 113125009}
     m_Modifications:
+    - target: {fileID: 1094427949430651751, guid: 9b288922dd0c4ac458037df9d03d58cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.24739999
+      objectReference: {fileID: 0}
     - target: {fileID: 4035548666082257454, guid: 9b288922dd0c4ac458037df9d03d58cd, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.3
@@ -18323,6 +18335,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: cb50a9c0bc607ed4ebb38bd11c2d0090, type: 2}
+    - target: {fileID: 8428837587049205445, guid: 9b288922dd0c4ac458037df9d03d58cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.251
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18758,6 +18774,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 113125009}
     m_Modifications:
+    - target: {fileID: 1094427949430651751, guid: ac8d417ee0a98644f8736d38f917dda1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.254
+      objectReference: {fileID: 0}
     - target: {fileID: 4035548666082257454, guid: ac8d417ee0a98644f8736d38f917dda1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.17
@@ -18810,6 +18830,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: cb50a9c0bc607ed4ebb38bd11c2d0090, type: 2}
+    - target: {fileID: 8428837587049205445, guid: ac8d417ee0a98644f8736d38f917dda1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.261
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32470,7 +32494,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 9193777903306801152
+    - rid: 9193777903306801152
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!1 &916390251
 GameObject:
   m_ObjectHideFlags: 0
@@ -48420,6 +48448,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 113125009}
     m_Modifications:
+    - target: {fileID: 1094427949430651751, guid: 7ba335bd9795bc64b9efc0be084f8acb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.28
+      objectReference: {fileID: 0}
     - target: {fileID: 4035548666082257454, guid: 7ba335bd9795bc64b9efc0be084f8acb, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.18
@@ -48472,6 +48504,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: cb50a9c0bc607ed4ebb38bd11c2d0090, type: 2}
+    - target: {fileID: 8428837587049205445, guid: 7ba335bd9795bc64b9efc0be084f8acb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.287
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: 73e67d34fd1190f4d94d8a4579babbe9
+guid: 64c4ed77e633fd146a49d4d8c3373d5b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2103838758618373936
-    second: zombie bigg 2 movement_0
+      213: -5782521184205631276
+    second: Zombie_0_Movement_00
   - first:
-      213: 4969219033252186827
-    second: zombie bigg 2 movement_1
+      213: 3271854301900425001
+    second: Zombie_0_Movement_01
   - first:
-      213: 1120144547268919280
-    second: zombie bigg 2 movement_2
+      213: 3271854301900425002
+    second: Zombie_0_Movement_02
   - first:
-      213: 6717610076799258559
-    second: zombie bigg 2 movement_3
+      213: 3271854301900425003
+    second: Zombie_0_Movement_03
   - first:
-      213: 6393634797023006920
-    second: zombie bigg 2 movement_4
+      213: 3271854301900425004
+    second: Zombie_0_Movement_04
   - first:
-      213: -1817440820964612584
-    second: zombie bigg 2 movement_5
+      213: 3271854301900425005
+    second: Zombie_0_Movement_05
   - first:
-      213: -8186137848351604364
-    second: zombie bigg 2 movement_6
+      213: 3271854301900425006
+    second: Zombie_0_Movement_06
   - first:
-      213: -2214964135583788094
-    second: zombie bigg 2 movement_7
+      213: 3271854301900425007
+    second: Zombie_0_Movement_07
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -147,7 +147,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: zombie bigg 2 movement_0
+      name: Zombie_0_Movement_00
       rect:
         serializedVersion: 2
         x: 15
@@ -162,146 +162,146 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0d06adfabc9adc2e0800000000000000
-      internalID: -2103838758618373936
+      spriteID: 4d0904dbe9b50cfa0800000000000000
+      internalID: -5782521184205631276
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: zombie bigg 2 movement_1
+      name: Zombie_0_Movement_01
       rect:
         serializedVersion: 2
         x: 63
         y: 105
         width: 27
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bca4b18f16636f440800000000000000
-      internalID: 4969219033252186827
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: zombie bigg 2 movement_2
-      rect:
-        serializedVersion: 2
-        x: 110
-        y: 105
-        width: 26
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0fffd0de78d8b8f00800000000000000
-      internalID: 1120144547268919280
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: zombie bigg 2 movement_3
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 57
-        width: 26
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fbf443ff5ceb93d50800000000000000
-      internalID: 6717610076799258559
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: zombie bigg 2 movement_4
-      rect:
-        serializedVersion: 2
-        x: 62
-        y: 56
-        width: 24
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c0122419f0cab850800000000000000
-      internalID: 6393634797023006920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: zombie bigg 2 movement_5
-      rect:
-        serializedVersion: 2
-        x: 111
-        y: 56
-        width: 24
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8162c1ad33727c6e0800000000000000
-      internalID: -1817440820964612584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: zombie bigg 2 movement_6
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 9
-        width: 28
         height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4714f9abffef46e80800000000000000
-      internalID: -8186137848351604364
+      spriteID: d91c0261607f44dbb6c066acd6494e1d
+      internalID: 3271854301900425001
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: zombie bigg 2 movement_7
+      name: Zombie_0_Movement_02
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 105
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530227a0ed394917bbef004d3fb7dd31
+      internalID: 3271854301900425002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_0_Movement_03
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 57
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94a3b11799e4d51a461f51ca88ec15a
+      internalID: 3271854301900425003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_0_Movement_04
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 57
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72f93bd73064a8796f0833fa7915698
+      internalID: 3271854301900425004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_0_Movement_05
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 57
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2888b4eeb80444b7813372dbf7582774
+      internalID: 3271854301900425005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_0_Movement_06
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 9
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718455414b25497ab57007ef4d5a2115
+      internalID: 3271854301900425006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_0_Movement_07
       rect:
         serializedVersion: 2
         x: 61
@@ -311,39 +311,39 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2c35c44aaddd241e0800000000000000
-      internalID: -2214964135583788094
+      spriteID: f9fc7a91fef449ab95e409a5b7bb363b
+      internalID: 3271854301900425007
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
-    customData: 
+    customData:
     physicsShape: []
     bones: []
     spriteID: 
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      zombie bigg 2 movement_0: -2103838758618373936
-      zombie bigg 2 movement_1: 4969219033252186827
-      zombie bigg 2 movement_2: 1120144547268919280
-      zombie bigg 2 movement_3: 6717610076799258559
-      zombie bigg 2 movement_4: 6393634797023006920
-      zombie bigg 2 movement_5: -1817440820964612584
-      zombie bigg 2 movement_6: -8186137848351604364
-      zombie bigg 2 movement_7: -2214964135583788094
+      Zombie_0_Movement_00: -5782521184205631276
+      Zombie_0_Movement_01: 3271854301900425001
+      Zombie_0_Movement_02: 3271854301900425002
+      Zombie_0_Movement_03: 3271854301900425003
+      Zombie_0_Movement_04: 3271854301900425004
+      Zombie_0_Movement_05: 3271854301900425005
+      Zombie_0_Movement_06: 3271854301900425006
+      Zombie_0_Movement_07: 3271854301900425007
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
