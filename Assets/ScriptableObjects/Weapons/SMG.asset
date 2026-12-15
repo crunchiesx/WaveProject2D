@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: SMG
   weaponSprite: {fileID: 2562568060712908168, guid: 7001a0f4015c82745a313516b7556871, type: 3}
-  weaponAmmoSprite: {fileID: -462813027875958033, guid: 5d02cbe85234de74ca2e6e6fe687d204, type: 3}
+  weaponAmmoSprite: {fileID: 4661399259457477153, guid: c7e073860cc449f88b316541794884d2, type: 3}
   weaponGameObject: {fileID: 4993600469394424786, guid: 7ba335bd9795bc64b9efc0be084f8acb, type: 3}
   weaponType: 3
   weaponSettings:

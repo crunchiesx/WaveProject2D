@@ -15,7 +15,7 @@ public class AmmoPickup : BasePickup
 
     protected override void Setup()
     {
-        ammoVisual.sprite = weaponTypeSO.weaponSprite;
+        ammoVisual.sprite = weaponTypeSO.weaponAmmoSprite;
     }
 
     protected override void PickUp()

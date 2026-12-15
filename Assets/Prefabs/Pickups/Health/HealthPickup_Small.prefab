@@ -9,20 +9,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
+      propertyPath: healthImage
+      value:
+      objectReference: {fileID: 4644446574826990573, guid: 0ddf88212c4c41c1b675a1d0aed1ad88, type: 3}
+    - target: {fileID: 1100842720800181277, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 4644446574826990573, guid: 0ddf88212c4c41c1b675a1d0aed1ad88, type: 3}
+    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
       propertyPath: healthToGive
       value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
-      propertyPath: healthColor.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
-      propertyPath: healthColor.g
-      value: 0.5019608
-      objectReference: {fileID: 0}
-    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
-      propertyPath: healthColor.r
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2594196365298734703, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
       propertyPath: m_Name

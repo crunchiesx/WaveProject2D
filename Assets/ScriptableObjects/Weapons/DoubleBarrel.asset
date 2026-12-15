@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Double Barrel
   weaponSprite: {fileID: 2274365964460966061, guid: 56c0009bde8eeb5468231c89a970ecb8, type: 3}
-  weaponAmmoSprite: {fileID: -8255768696348216164, guid: 64ef3a3623306a24fbac9d77477640e3, type: 3}
+  weaponAmmoSprite: {fileID: 5693847334965498665, guid: c7e073860cc449f88b316541794884d2, type: 3}
   weaponGameObject: {fileID: 4993600469394424786, guid: ac8d417ee0a98644f8736d38f917dda1, type: 3}
   weaponType: 1
   weaponSettings:

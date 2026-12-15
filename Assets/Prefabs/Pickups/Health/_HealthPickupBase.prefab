@@ -23,7 +23,7 @@ PrefabInstance:
     - target: {fileID: 3022551263723612866, guid: 936257adc2439f742ba47934dac77c9c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 96abe9144609545419e18f668c98e5b3, type: 3}
+      objectReference: {fileID: 4671190882856846359, guid: 0ddf88212c4c41c1b675a1d0aed1ad88, type: 3}
     - target: {fileID: 3022551263723612866, guid: 936257adc2439f742ba47934dac77c9c, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -31,7 +31,7 @@ PrefabInstance:
     - target: {fileID: 3022551263723612866, guid: 936257adc2439f742ba47934dac77c9c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 850daad2b29dcdc4fb855584e9ffca8d, type: 2}
+      objectReference: {fileID: -876546973899608171, guid: 4312c699db5d71c41837f4c908e8f3cf, type: 3}
     - target: {fileID: 5839140875320730882, guid: 936257adc2439f742ba47934dac77c9c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.07
@@ -121,8 +121,8 @@ MonoBehaviour:
     m_Bits: 8
   animator: {fileID: 3293254408326753237}
   healthToGive: 15
-  healthImage: {fileID: 21300000, guid: 96abe9144609545419e18f668c98e5b3, type: 3}
-  healthColor: {r: 0, g: 0, b: 0, a: 1}
+  healthImage: {fileID: 4671190882856846359, guid: 0ddf88212c4c41c1b675a1d0aed1ad88, type: 3}
+  healthColor: {r: 1, g: 1, b: 1, a: 1}
   healthVisual: {fileID: 1100842720800181277}
 --- !u!95 &3293254408326753237 stripped
 Animator:

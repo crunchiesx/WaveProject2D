@@ -8,18 +8,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
-      propertyPath: healthColor.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
-      propertyPath: healthColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -2229021612455693595, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
-      propertyPath: healthColor.r
-      value: 0.5019608
-      objectReference: {fileID: 0}
     - target: {fileID: 2594196365298734703, guid: 13a57a288a3f9604dad80304ee2ef04e, type: 3}
       propertyPath: m_Name
       value: HealthPickup_Big

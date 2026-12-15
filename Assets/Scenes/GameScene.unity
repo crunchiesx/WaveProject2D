@@ -44798,14 +44798,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4584606842103974365, guid: 13e6140de4e93c2438ec1c1a548041fd, type: 3}
-      propertyPath: weaponType
-      value: 
-      objectReference: {fileID: 11400000, guid: ca3a754e4b95adf4ca26dd3f2d312130, type: 2}
-    - target: {fileID: 4584606842103974365, guid: 13e6140de4e93c2438ec1c1a548041fd, type: 3}
-      propertyPath: weaponTypeSO
-      value: 
-      objectReference: {fileID: 11400000, guid: 79afe9892204ee2458c9167a60117a8b, type: 2}
     - target: {fileID: 8097747570047424806, guid: 13e6140de4e93c2438ec1c1a548041fd, type: 3}
       propertyPath: m_Name
       value: WeaponItemButton_2
