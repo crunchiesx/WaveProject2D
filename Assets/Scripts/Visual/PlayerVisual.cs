@@ -1,52 +1,67 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 [DefaultExecutionOrder(100)]
+[RequireComponent(typeof(Animator), typeof(PlayerWeapon))]
 public class PlayerVisual : MonoBehaviour
 {
-    [SerializeField] private Color hitColor;
+    private static readonly int Moving = Animator.StringToHash("IsMoving");
+    private static readonly int Backward = Animator.StringToHash("IsMovingBackward");
+    private static readonly int Reloading = Animator.StringToHash("IsReloading");
+    private static readonly int Dead = Animator.StringToHash("IsDead");
+    private static readonly int Hit = Animator.StringToHash("Hit");
 
-    private SpriteRenderer sprite;
-    private Color originalColor;
-    private Damageable playerDamageable;
-    private bool isFlashing;
+    private Animator animator;
+    private PlayerWeapon weapon;
+    private Player player;
+    private Damageable health;
+    private int previousHealth;
 
     private void Awake()
     {
-        sprite = GetComponent<SpriteRenderer>();
-        playerDamageable = Player.Instance.GetPlayerDamageable();
+        animator = GetComponent<Animator>();
+        weapon = GetComponent<PlayerWeapon>();
+        player = Player.Instance;
+        health = player.GetPlayerDamageable();
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        originalColor = sprite.color;
-        playerDamageable.OnHealthChanged += PlayerDamageable_OnHealthChanged;
+        previousHealth = health.GetCurrentHealth();
+        health.OnHealthChanged += HandleHealthChanged;
+        health.OnDeath += HandleDeath;
+        animator.SetBool(Dead, health.IsDead());
     }
 
-    private IEnumerator PlayerHit()
+    private void OnDisable()
     {
-        if (isFlashing) yield break;
+        health.OnHealthChanged -= HandleHealthChanged;
+        health.OnDeath -= HandleDeath;
+    }
 
-        isFlashing = true;
+    private void Update()
+    {
+        if (health.IsDead()) return;
 
-        Vector3 originalScale = transform.localScale;
-        transform.localScale = originalScale * 1.1f;
+        animator.SetBool(Moving, player.IsMoving);
+        animator.SetBool(Backward, player.IsMovingBackward);
+        animator.SetBool(Reloading, weapon.IsReloading);
+    }
 
-        sprite.color = hitColor;
-        yield return new WaitForSeconds(0.1f);
-
-        if (!playerDamageable.IsDead())
+    private void HandleHealthChanged(object sender, EventArgs e)
+    {
+        int currentHealth = health.GetCurrentHealth();
+        if (currentHealth < previousHealth && !health.IsDead())
         {
-            sprite.color = originalColor;
+            animator.SetTrigger(Hit);
         }
 
-        transform.localScale = originalScale;
-
-        isFlashing = false;
+        previousHealth = currentHealth;
     }
 
-    private void PlayerDamageable_OnHealthChanged(object sender, EventArgs e) => StartCoroutine(PlayerHit());
-
-    private void OnDestroy() => playerDamageable.OnHealthChanged -= PlayerDamageable_OnHealthChanged;
+    private void HandleDeath(object sender, EventArgs e)
+    {
+        animator.ResetTrigger(Hit);
+        animator.SetBool(Dead, true);
+    }
 }

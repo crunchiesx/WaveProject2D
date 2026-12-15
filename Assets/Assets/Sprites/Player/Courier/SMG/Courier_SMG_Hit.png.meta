@@ -1,22 +1,31 @@
 fileFormatVersion: 2
-guid: 4f189f60d63aa45459289106a5bce061
+guid: f56d7378669245e990ecbc24a4f7d307
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5329684858135315777
-    second: survivor_spritesheet_0
+      213: 5625590820781207131
+    second: Courier_SMG_Hit_00
   - first:
-      213: -5800049363108700547
-    second: survivor_spritesheet_1
+      213: 5464031532002004495
+    second: Courier_SMG_Hit_01
   - first:
-      213: 1711183290396601353
-    second: survivor_spritesheet_2
+      213: 4881708975389733368
+    second: Courier_SMG_Hit_02
   - first:
-      213: 6880609682353488491
-    second: survivor_spritesheet_3
+      213: 5383244633686820619
+    second: Courier_SMG_Hit_03
   - first:
-      213: -5673765143186296317
-    second: survivor_spritesheet_4
+      213: 4821117155855698834
+    second: Courier_SMG_Hit_04
+  - first:
+      213: 5164427443148727558
+    second: Courier_SMG_Hit_05
+  - first:
+      213: 4769016484858238666
+    second: Courier_SMG_Hit_06
+  - first:
+      213: 5749393062669442340
+    second: Courier_SMG_Hit_07
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +69,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 48
@@ -138,136 +147,205 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: survivor_spritesheet_0
+      name: Courier_SMG_Hit_00
       rect:
         serializedVersion: 2
-        x: 9
-        y: 0
-        width: 46
-        height: 46
+        x: 0
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      pivot: {x: 0, y: 160}
+      border: {x: 0, y: 160, z: 0, w: 0}
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fbaf0120cd72906b0800000000000000
-      internalID: -5329684858135315777
+      spriteID: d71af324c56543f4a155ba1b2978134f
+      internalID: 5625590820781207131
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: survivor_spritesheet_1
+      name: Courier_SMG_Hit_01
       rect:
         serializedVersion: 2
-        x: 73
-        y: 0
-        width: 46
-        height: 48
+        x: 80
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      pivot: {x: 0, y: 160}
+      border: {x: 0, y: 160, z: 0, w: 0}
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7edc2095d5128fa0800000000000000
-      internalID: -5800049363108700547
+      spriteID: 8d1f0cbf134f47688ddcd2d74d7a63fe
+      internalID: 5464031532002004495
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: survivor_spritesheet_2
+      name: Courier_SMG_Hit_02
       rect:
         serializedVersion: 2
-        x: 137
-        y: 0
-        width: 46
-        height: 59
+        x: 160
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      pivot: {x: 0, y: 160}
+      border: {x: 0, y: 160, z: 0, w: 0}
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 90c6ca9e2285fb710800000000000000
-      internalID: 1711183290396601353
+      spriteID: c99feb01b04a4a8cbff67db94d56a1b0
+      internalID: 4881708975389733368
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: survivor_spritesheet_3
+      name: Courier_SMG_Hit_03
       rect:
         serializedVersion: 2
-        x: 201
-        y: 0
-        width: 46
-        height: 64
+        x: 0
+        y: 80
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      pivot: {x: 0, y: 80}
+      border: {x: 0, y: 80, z: 0, w: 0}
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b620bc21d06dc7f50800000000000000
-      internalID: 6880609682353488491
+      spriteID: fb61b93aee0248668bff69896b97cc72
+      internalID: 5383244633686820619
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: survivor_spritesheet_4
+      name: Courier_SMG_Hit_04
       rect:
         serializedVersion: 2
-        x: 265
-        y: 0
-        width: 46
-        height: 64
+        x: 80
+        y: 80
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      pivot: {x: 0, y: 80}
+      border: {x: 0, y: 80, z: 0, w: 0}
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3023365c9acb241b0800000000000000
-      internalID: -5673765143186296317
+      spriteID: 895a53f34c8045bb8a1856d8631ce4e1
+      internalID: 4821117155855698834
       vertices: []
-      indices: 
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Courier_SMG_Hit_05
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 80
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 80}
+      border: {x: 0, y: 80, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082a225cbf6b4721839c420bcc320057
+      internalID: 5164427443148727558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Courier_SMG_Hit_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7095231b2ebc497e94bba3d18af2f105
+      internalID: 4769016484858238666
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Courier_SMG_Hit_07
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16adfa9785184ebaad2959c48ddf48db
+      internalID: 5749393062669442340
+      vertices: []
+      indices:
       edges: []
       weights: []
     outline: []
-    customData: 
+    customData:
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID:
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      survivor_spritesheet_0: -5329684858135315777
-      survivor_spritesheet_1: -5800049363108700547
-      survivor_spritesheet_2: 1711183290396601353
-      survivor_spritesheet_3: 6880609682353488491
-      survivor_spritesheet_4: -5673765143186296317
-  mipmapLimitGroupName: 
+      Courier_SMG_Hit_00: 5625590820781207131
+      Courier_SMG_Hit_01: 5464031532002004495
+      Courier_SMG_Hit_02: 4881708975389733368
+      Courier_SMG_Hit_03: 5383244633686820619
+      Courier_SMG_Hit_04: 4821117155855698834
+      Courier_SMG_Hit_05: 5164427443148727558
+      Courier_SMG_Hit_06: 4769016484858238666
+      Courier_SMG_Hit_07: 5749393062669442340
+  mipmapLimitGroupName:
   pSDRemoveMatte: 0
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+  userData:
+  assetBundleName:
+  assetBundleVariant:

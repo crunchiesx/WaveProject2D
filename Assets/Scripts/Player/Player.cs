@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     public static Player Instance { get; private set; }
+    public bool IsMoving { get; private set; }
+    public bool IsMovingBackward { get; private set; }
 
     public event EventHandler OnCurrentWeaponChange;
 
@@ -48,17 +50,14 @@ public class Player : MonoBehaviour
     {
         Vector2 moveDir = GameInput.Instance.GetMovementInputNormalized();
 
-        bool isMoving = moveDir.magnitude > 0.1f;
+        IsMoving = moveDir.magnitude > 0.1f;
+        IsMovingBackward = IsMoving && Vector2.Dot(moveDir, transform.up) < -0.1f;
 
-        if (isMoving)
+        if (IsMoving)
         {
-            Vector2 forwardDir = transform.up;
-
-            float dot = Vector2.Dot(moveDir, forwardDir);
-
             float currentSpeed = moveSpeed;
 
-            if (dot < -0.1f)
+            if (IsMovingBackward)
             {
                 currentSpeed *= 0.5f;
             }

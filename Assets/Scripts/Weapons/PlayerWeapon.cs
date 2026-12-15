@@ -18,6 +18,7 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
     private float reloadTimer;
     private bool isShooting;
     private bool isReloading;
+    public bool IsReloading => isReloading;
 
     private WeaponManager.WeaponData weaponData;
 
