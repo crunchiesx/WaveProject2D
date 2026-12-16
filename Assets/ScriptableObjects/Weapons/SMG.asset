@@ -19,7 +19,7 @@ MonoBehaviour:
   weaponType: 3
   weaponSettings:
     fireRate: 0.15
-    reloadTime: 0.7
+    reloadTime: 1.25
     fullMagazineAmmoCount: 30
     bulletsPerShot: 1
     audioVolume: 0.35

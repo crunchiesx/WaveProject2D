@@ -1,56 +1,44 @@
 # Courier player animations
 
-## Inspect a running player
+The Player in Assets/Prefabs/Player/PlayerGroup.prefab has a persistent FeetVisual child and a replaceable PlayerVisual weapon child. Each has its own Animator and SpriteRenderer. The FireWeapon child remains responsible for the muzzle flash.
 
-1. Open the gameplay scene and enter Play Mode. Select the active PlayerVisual object under Player. Reselect it after switching weapons because Player replaces the old object.
-2. Open Window → Animation → Animator. Use the root Animator on PlayerVisual, leaving the FireWeapon child Animator for the muzzle flash.
-3. Watch Base Layer while standing still, moving toward the cursor, walking away from it, and reloading. Switch to Reaction to watch Empty → Hit → Empty when damage lands.
-4. For an isolated preview, open Window → Animation → Animation and select the clip. Leave Play Mode before changing assets.
+## Feet
 
-## Change the state machine
+Open Assets/Animations/Player/Player_Feet.controller. PlayerFeetVisual reads Player.MoveDirection in local space and sets the Gait integer. Each state loops and has a zero-duration transition from Any State with self transitions disabled.
 
-Open Assets/Animations/Player/Player_Handgun.controller. This is the shared graph. The other three Player_*.overrideController assets replace the Handgun clips for Idle, Movement, Backward, Reload and Hit. All use Courier_Shared_Death. To change a clip for one weapon, select its override asset and replace the corresponding clip in the Inspector. Changes to the base graph affect every weapon.
+| Gait | Clip |
+|---|---|
+| 0 | Idle |
+| 1 | Forward |
+| 2 | Backward |
+| 3 | StrafeLeft |
+| 4 | StrafeRight |
 
-Each PlayerVisual prefab in Assets/Prefabs/Weapons has an Animator on the same object as its SpriteRenderer. The sprite curves target the root of that object. Use that same arrangement for a new weapon.
+The closest cardinal direction selects the clip. The FeetVisual transform rotates through the remaining diagonal angle. The StepPhase float samples all four movement clips from distance traveled. The support foot moves 9 pixels per drawing for forward and backward steps and 6 pixels for side steps at 48 pixels per unit. The feet offset compensates for motion between drawings. Slowing down automatically slows the cycle. Keep these distances in sync with the sprite sheets if you change the stride. Switching weapons updates the feet offset, scale and sorting order without replacing the feet. Death hides FeetVisual because the death clip includes legs.
 
-| Parameter | Type | Source |
-| --- | --- | --- |
-| IsMoving | Bool | Player input magnitude exceeds 0.1 |
-| IsMovingBackward | Bool | Moving and the dot product of movement and facing is below -0.1 |
-| IsReloading | Bool | PlayerWeapon reload coroutine |
-| Hit | Trigger | PlayerVisual detects a drop in health while alive |
-| IsDead | Bool | Damageable death event |
+## Upper body
 
-## Base Layer
+Open Assets/Animations/Player/Player_Handgun.controller to edit the shared graph. The SMG, Rifle and DoubleBarrel override controllers replace Idle, Recoil, Reload and Hit. All four share Courier_Shared_Death. The earlier Movement and Backward sheets are retained as references and are unused by these controllers.
 
-Idle is the default. Transitions have duration 0 and Has Exit Time off. All living transitions require IsDead false.
+| Parameter | Type | Purpose |
+|---|---|---|
+| Shoot | Trigger | PlayerWeapon.OnWeaponShoot starts or restarts Recoil |
+| IsReloading | Bool | Tracks the gameplay reload coroutine |
+| ReloadProgress | Float | Drives normalized Reload motion time from 0 to 1 |
+| Hit | Trigger | Health dropped and the player is alive |
+| IsDead | Bool | Enters Death and clears the visible hit reaction |
 
-| From | To | Additional conditions |
-| --- | --- | --- |
-| Any State | Death | IsDead true, self transition off |
-| Idle, Movement or Backward | Reload | IsReloading true |
-| Movement, Backward or Reload | Idle | IsReloading false, IsMoving false |
-| Idle, Backward or Reload | Movement | IsReloading false, IsMoving true, IsMovingBackward false |
-| Idle, Movement or Reload | Backward | IsReloading false, IsMoving true, IsMovingBackward true |
+Recoil plays once and exits to Idle or Reload. A final shot can start auto-reload at once. The animation finishes recoil and joins the reload in progress. Each recoil sheet has eight frames. The Handgun takes 0.2 seconds, SMG 0.125 seconds, Rifle 0.25 seconds and DoubleBarrel about 0.33 seconds. Adjust the corresponding Recoil clip to change the recovery timing. Gameplay fire rates are independent.
 
-Death has no outgoing transitions. Movement and backward speed use the same direction test as the animation. The backward movement speed remains half the normal speed.
+The four Reload clips remain eight frames at 8 FPS. Change weaponSettings.reloadTime for gameplay duration. To change the poses or relative timing, edit the sprite keys within the clip. The Animator samples it according to ReloadProgress.
 
-## Reaction layer
+## Hit reactions
 
-Use Override blending, weight 1, with Empty as the default state. Leave Empty without a Motion and keep Write Defaults checked on Empty. Hit uses Write Defaults off.
+The Reaction layer uses Override blending and weight 1. Empty is its default state with Write Defaults on. Any State enters Hit on the Hit trigger when IsDead is false. Hit can restart on another impact. It returns to Empty at exit time 1 or immediately on death. The base animation and feet keep advancing during a hit.
 
-- Any State → Hit requires the Hit trigger and IsDead false. Can Transition To Self is on for repeated damage.
-- Hit → Empty has an immediate exit for IsDead true and a separate unconditional exit with Has Exit Time on and Exit Time 1.
-- Use duration 0 on all three transitions. Base Layer continues advancing while Hit is visible, including during reload.
-- Each hit sheet has eight 80 × 80 sprites in a 3/3/2 layout. The clips play once at 32 samples per second for 0.25 seconds. The colors and recoil are baked into the sprites. Healing skips Hit and lethal damage goes directly to Death.
+## Play Mode checks
 
-## Adjust playback
-
-All four Reload clips start at 8 samples per second with eight frames over one second. To change all weapons together, select Reload in the main Animator and change Speed. To retime a single weapon, open its Reload clip under Assets/Animations/Player/Courier, select the eight sprite keys in the Animation window and retime them together. Keep Loop Time off. The gameplay timer in weaponSettings.reloadTime still determines when Reload exits. A longer clip can be cut short and a shorter clip will hold its last frame. Match the clip duration to that timer when you want them synchronized.
-
-## Play Mode checklist
-
-- Switch through all four weapons and verify idle, forward and backward movement.
-- Take damage midway through reload. The hit should clear to the current reload frame or to movement if the reload finished.
-- Heal without flashing. Take two successive hits and verify the second restarts Hit.
-- Take lethal damage during Hit. Verify the shared death pose appears and check how the game-over UI overlaps it.
+1. Enter the gameplay scene. Open Window → Animation → Animator and select FeetVisual. Move around the cursor, then walk backwards and watch the gait and speed.
+2. Select the equipped PlayerVisual. Fire while strafing and watch Recoil on the Base Layer. Repeat for each weapon, reselecting the new object after switching.
+3. Empty a magazine with auto-reload enabled. Check that the last shot plays and Reload follows the progress bar.
+4. Take damage while moving or reloading. Check that Hit clears and the feet continue stepping. On death, only the full-body death sprite should remain.

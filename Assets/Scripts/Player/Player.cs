@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
     public static Player Instance { get; private set; }
     public bool IsMoving { get; private set; }
     public bool IsMovingBackward { get; private set; }
+    public Vector2 MoveDirection { get; private set; }
 
     public event EventHandler OnCurrentWeaponChange;
 
@@ -48,10 +49,10 @@ public class Player : MonoBehaviour
 
     private void HandlePlayerMovement()
     {
-        Vector2 moveDir = GameInput.Instance.GetMovementInputNormalized();
+        MoveDirection = GameInput.Instance.GetMovementInputNormalized();
 
-        IsMoving = moveDir.magnitude > 0.1f;
-        IsMovingBackward = IsMoving && Vector2.Dot(moveDir, transform.up) < -0.1f;
+        IsMoving = MoveDirection.magnitude > 0.1f;
+        IsMovingBackward = IsMoving && Vector2.Dot(MoveDirection, transform.up) < -0.1f;
 
         if (IsMoving)
         {
@@ -62,7 +63,7 @@ public class Player : MonoBehaviour
                 currentSpeed *= 0.5f;
             }
 
-            playerRb.MovePosition(playerRb.position + currentSpeed * Time.fixedDeltaTime * moveDir);
+            playerRb.MovePosition(playerRb.position + currentSpeed * Time.fixedDeltaTime * MoveDirection);
         }
     }
 

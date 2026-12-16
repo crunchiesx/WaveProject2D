@@ -19,6 +19,9 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
     private bool isShooting;
     private bool isReloading;
     public bool IsReloading => isReloading;
+    public float ReloadProgress => isReloading && weaponTypeSO.weaponSettings.reloadTime > 0f
+        ? Mathf.Clamp01(1f - reloadTimer / weaponTypeSO.weaponSettings.reloadTime)
+        : 0f;
 
     private WeaponManager.WeaponData weaponData;
 
@@ -132,7 +135,7 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
             reloadTimer -= Time.deltaTime;
             OnProgressChange?.Invoke(this, new IHasProgress.OnProgressChangeEventArgs
             {
-                progressNormalized = 1f - (reloadTimer / weaponTypeSO.weaponSettings.reloadTime)
+                progressNormalized = ReloadProgress
             });
             yield return null;
         }

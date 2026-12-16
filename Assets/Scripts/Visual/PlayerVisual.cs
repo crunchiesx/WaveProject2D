@@ -5,8 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(Animator), typeof(PlayerWeapon))]
 public class PlayerVisual : MonoBehaviour
 {
-    private static readonly int Moving = Animator.StringToHash("IsMoving");
-    private static readonly int Backward = Animator.StringToHash("IsMovingBackward");
+    private static readonly int Shoot = Animator.StringToHash("Shoot");
+    private static readonly int ReloadProgress = Animator.StringToHash("ReloadProgress");
     private static readonly int Reloading = Animator.StringToHash("IsReloading");
     private static readonly int Dead = Animator.StringToHash("IsDead");
     private static readonly int Hit = Animator.StringToHash("Hit");
@@ -28,6 +28,7 @@ public class PlayerVisual : MonoBehaviour
     private void OnEnable()
     {
         previousHealth = health.GetCurrentHealth();
+        weapon.OnWeaponShoot += HandleShoot;
         health.OnHealthChanged += HandleHealthChanged;
         health.OnDeath += HandleDeath;
         animator.SetBool(Dead, health.IsDead());
@@ -35,6 +36,7 @@ public class PlayerVisual : MonoBehaviour
 
     private void OnDisable()
     {
+        weapon.OnWeaponShoot -= HandleShoot;
         health.OnHealthChanged -= HandleHealthChanged;
         health.OnDeath -= HandleDeath;
     }
@@ -43,9 +45,14 @@ public class PlayerVisual : MonoBehaviour
     {
         if (health.IsDead()) return;
 
-        animator.SetBool(Moving, player.IsMoving);
-        animator.SetBool(Backward, player.IsMovingBackward);
         animator.SetBool(Reloading, weapon.IsReloading);
+        if (weapon.IsReloading)
+            animator.SetFloat(ReloadProgress, weapon.ReloadProgress);
+    }
+
+    private void HandleShoot(object sender, EventArgs e)
+    {
+        if (!health.IsDead()) animator.SetTrigger(Shoot);
     }
 
     private void HandleHealthChanged(object sender, EventArgs e)
@@ -61,6 +68,7 @@ public class PlayerVisual : MonoBehaviour
 
     private void HandleDeath(object sender, EventArgs e)
     {
+        animator.ResetTrigger(Shoot);
         animator.ResetTrigger(Hit);
         animator.SetBool(Dead, true);
     }
