@@ -19,7 +19,6 @@ public class PlayerFeetVisual : MonoBehaviour
     private Vector3 hipOffset;
     private float frame;
     private float stoppedTime;
-    private Gait gait;
 
     private void Start()
     {
@@ -56,18 +55,15 @@ public class PlayerFeetVisual : MonoBehaviour
         stoppedTime = distance > 0.0001f ? 0f : stoppedTime + Time.deltaTime;
         if (!player.IsMoving || stoppedTime > 0.08f)
         {
-            gait = Gait.Idle;
-            animator.SetInteger(GaitId, (int)gait);
+            animator.SetInteger(GaitId, (int)Gait.Idle);
             transform.localPosition = hipOffset;
             transform.localRotation = Quaternion.identity;
             return;
         }
 
         Vector2 local = player.transform.InverseTransformDirection(direction);
-        // Keep the same gait near a diagonal to avoid toggling as the aim turns.
-        bool wasSideways = gait == Gait.StrafeLeft || gait == Gait.StrafeRight;
-        float threshold = gait == Gait.Idle ? 0f : (wasSideways ? -0.1f : 0.1f);
-        bool sideways = Mathf.Abs(local.x) - Mathf.Abs(local.y) > threshold;
+        bool sideways = player.IsStrafing;
+        Gait gait;
         Vector2 axis;
         if (sideways)
         {
@@ -76,8 +72,8 @@ public class PlayerFeetVisual : MonoBehaviour
         }
         else
         {
-            gait = local.y < 0 ? Gait.Backward : Gait.Forward;
-            axis = local.y < 0 ? Vector2.down : Vector2.up;
+            gait = player.IsMovingBackward ? Gait.Backward : Gait.Forward;
+            axis = player.IsMovingBackward ? Vector2.down : Vector2.up;
         }
 
         // Rotate only the diagonal remainder so the torso stays aimed at the cursor.

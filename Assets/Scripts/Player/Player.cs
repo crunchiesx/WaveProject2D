@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
     public static Player Instance { get; private set; }
     public bool IsMoving { get; private set; }
     public bool IsMovingBackward { get; private set; }
+    public bool IsStrafing { get; private set; }
     public Vector2 MoveDirection { get; private set; }
 
     public event EventHandler OnCurrentWeaponChange;
@@ -51,20 +52,24 @@ public class Player : MonoBehaviour
     {
         MoveDirection = GameInput.Instance.GetMovementInputNormalized();
 
+        bool wasMoving = IsMoving;
         IsMoving = MoveDirection.magnitude > 0.1f;
-        IsMovingBackward = IsMoving && Vector2.Dot(MoveDirection, transform.up) < -0.1f;
-
-        if (IsMoving)
+        if (!IsMoving)
         {
-            float currentSpeed = moveSpeed;
-
-            if (IsMovingBackward)
-            {
-                currentSpeed *= 0.5f;
-            }
-
-            playerRb.MovePosition(playerRb.position + currentSpeed * Time.fixedDeltaTime * MoveDirection);
+            IsMovingBackward = false;
+            IsStrafing = false;
+            return;
         }
+
+        float forwardDot = Vector2.Dot(MoveDirection, transform.up);
+        float sideDot = Vector2.Dot(MoveDirection, transform.right);
+        // Keep speed and gait stable near diagonals while the player turns.
+        float threshold = wasMoving ? (IsStrafing ? -0.1f : 0.1f) : 0f;
+        IsStrafing = Mathf.Abs(sideDot) - Mathf.Abs(forwardDot) > threshold;
+        IsMovingBackward = !IsStrafing && forwardDot < 0f;
+
+        float speedMultiplier = IsStrafing ? 0.75f : IsMovingBackward ? 0.5f : 1f;
+        playerRb.MovePosition(playerRb.position + moveSpeed * speedMultiplier * Time.fixedDeltaTime * MoveDirection);
     }
 
     private void HandlePlayerRotation()
