@@ -41628,7 +41628,7 @@ MonoBehaviour:
   m_BuildHeightMesh: 0
   m_MinRegionArea: 0
   m_HideEditorLogs: 0
-  m_NavMeshData: {fileID: 23800000, guid: 615405ea4e79c6b4abbf2f62a7e55e7b, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 954b4652240d9164ea7538f6deb322c3, type: 2}
 --- !u!1 &1224516140
 GameObject:
   m_ObjectHideFlags: 0
@@ -58785,7 +58785,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1953068869
 Transform:
   m_ObjectHideFlags: 0
@@ -64287,6 +64287,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13e6140de4e93c2438ec1c1a548041fd, type: 3}
+--- !u!1001 &1897528026134221474
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8596708593572076748, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_Name
+      value: Dead Intersection
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9211642568830211549, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 558da4df5f0737047b7b973f4f7de127, type: 3}
 --- !u!1001 &4673337031612973570
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64371,6 +64428,7 @@ SceneRoots:
   - {fileID: 1913711743}
   - {fileID: 250837309}
   - {fileID: 1953068869}
+  - {fileID: 1897528026134221474}
   - {fileID: 1432028147}
   - {fileID: 2062168315}
   - {fileID: 211462314}
