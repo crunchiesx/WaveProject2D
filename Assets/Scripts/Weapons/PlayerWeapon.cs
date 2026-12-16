@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerWeapon : MonoBehaviour, IHasProgress
 {
@@ -13,6 +14,10 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
 
     [Header("References")]
     [SerializeField] private Transform weaponFirePoint;
+
+    [Header("Cursor Aim")]
+    [SerializeField, Range(0f, 180f)] private float maxAimCorrection = 30f;
+    [SerializeField, Min(0f)] private float aimDeadZone = 0.1f;
 
     private float fireCooldown;
     private float reloadTimer;
@@ -78,17 +83,38 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
         }
     }
 
+    private Quaternion GetShotRotation()
+    {
+        Camera camera = Camera.main;
+        Mouse mouse = Mouse.current;
+        Quaternion forward = weaponFirePoint.rotation;
+        if (camera == null || mouse == null) return forward;
+
+        Vector3 origin = weaponFirePoint.position;
+        Ray ray = camera.ScreenPointToRay(mouse.position.ReadValue());
+        Plane gameplayPlane = new Plane(Vector3.forward, origin);
+        if (!gameplayPlane.Raycast(ray, out float distance)) return forward;
+
+        Vector2 toCursor = ray.GetPoint(distance) - origin;
+        if (toCursor.sqrMagnitude <= aimDeadZone * aimDeadZone) return forward;
+
+        float angle = Vector2.SignedAngle(weaponFirePoint.up, toCursor);
+        float correction = Mathf.Clamp(angle, -maxAimCorrection, maxAimCorrection);
+        return Quaternion.Euler(0f, 0f, correction) * forward;
+    }
+
     private void Shoot()
     {
         if (!isReloading)
         {
             if (!GameManager.Instance.IsGamePaused() && fireCooldown <= 0f && weaponData.currentMagazineAmmoCount > 0)
             {
+                Quaternion shotRotation = GetShotRotation();
                 for (int i = 0; i < weaponTypeSO.weaponSettings.bulletsPerShot; i++)
                 {
                     Transform bulletTransform = WeaponManager.Instance.GetAvailableBullet();
 
-                    bulletTransform.SetPositionAndRotation(weaponFirePoint.position, weaponFirePoint.rotation);
+                    bulletTransform.SetPositionAndRotation(weaponFirePoint.position, shotRotation);
 
                     Bullet bullet = bulletTransform.GetComponent<Bullet>();
                     bullet.FireBullet(weaponTypeSO.bulletSettings, Player.Instance.GetTargetMask());
