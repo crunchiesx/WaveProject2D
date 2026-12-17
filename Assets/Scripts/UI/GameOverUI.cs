@@ -1,6 +1,5 @@
 using System;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +11,9 @@ public class GameOverUI : MonoBehaviour
     [Space]
     [SerializeField] private TextMeshProUGUI timeAliveText;
     [SerializeField] private TextMeshProUGUI enemiesKilledText;
+
+    [Space]
+    [SerializeField, Min(0f)] private float showDelay = 1f;
 
     private void Awake()
     {
@@ -32,17 +34,20 @@ public class GameOverUI : MonoBehaviour
         Hide();
     }
 
-    private void GameManager_OnStateChanged(object sender, EventArgs e)
+    private async void GameManager_OnStateChanged(object sender, EventArgs e)
     {
-        if (GameManager.Instance.IsGameOver())
-        {
-            SetText();
-            Show();
-        }
-        else
+        if (!GameManager.Instance.IsGameOver())
         {
             Hide();
+            return;
         }
+
+        await Awaitable.WaitForSecondsAsync(showDelay, destroyCancellationToken);
+
+        if (!GameManager.Instance.IsGameOver()) return;
+
+        SetText();
+        Show();
     }
 
     private void SetText()
