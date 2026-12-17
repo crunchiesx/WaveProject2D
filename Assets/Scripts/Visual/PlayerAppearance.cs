@@ -28,6 +28,15 @@ public sealed class PlayerAppearance : MonoBehaviour
     [SerializeField, Min(0f)] private float fullBloodDistance = .5f;
     [SerializeField, Min(0f)] private float closeKillMultiplier = 2f;
 
+    [Header("Blood decay")]
+    [SerializeField] private bool enableBloodDecay = true;
+    [Tooltip("Seconds after a hit or nearby kill before blood starts fading.")]
+    [SerializeField, Min(0f)] private float bloodDecayDelay = 10f;
+    [Tooltip("Blood removed per second. 0.02 removes two percentage points.")]
+    [SerializeField, Min(0f)] private float bloodDecayRate = .02f;
+    [Tooltip("Automatic fading stops here. ClearBlood still removes all blood.")]
+    [SerializeField, Range(0, 1)] private float minimumBlood = 0f;
+
     [Header("Renderers")]
     [SerializeField] private SpriteRenderer feet;
     [SerializeField] private SpriteRenderer shadow;
@@ -40,6 +49,7 @@ public sealed class PlayerAppearance : MonoBehaviour
     private GameManager game;
     private Damageable health;
     private int previousHealth;
+    private float timeSinceBlood;
     private bool dirty;
 
     private void Start()
@@ -73,7 +83,22 @@ public sealed class PlayerAppearance : MonoBehaviour
 
     private void LateUpdate()
     {
+        // Scaled time stops during pause. Weapon changes only refresh the renderers.
+        UpdateBloodDecay(Time.deltaTime);
         if (dirty) Refresh();
+    }
+
+    private void UpdateBloodDecay(float deltaTime)
+    {
+        if (!enableBloodDecay || deltaTime <= 0f || blood <= minimumBlood || health.IsDead()) return;
+
+        timeSinceBlood += deltaTime;
+        if (timeSinceBlood <= bloodDecayDelay || bloodDecayRate <= 0f) return;
+
+        // Only fade for the part of this frame that falls after the delay.
+        float fadeTime = Mathf.Min(deltaTime, timeSinceBlood - bloodDecayDelay);
+        blood = Mathf.MoveTowards(blood, minimumBlood, bloodDecayRate * fadeTime);
+        dirty = true;
     }
 
     public void SetOutfit(Beanie hat, Jacket coat, Bag satchel, Pants trousers, Boots shoes)
@@ -89,12 +114,13 @@ public sealed class PlayerAppearance : MonoBehaviour
     public void ClearBlood()
     {
         blood = 0;
+        timeSinceBlood = 0f;
         dirty = true;
     }
 
     private void OnKill(Vector2 deathPosition)
     {
-        if (health.IsDead() || blood >= 1f) return;
+        if (health.IsDead()) return;
 
         float distance = Vector2.Distance(transform.position, deathPosition);
         if (distance >= maximumBloodDistance) return;
@@ -117,7 +143,10 @@ public sealed class PlayerAppearance : MonoBehaviour
 
     private void AddBlood(float amount)
     {
-        if (blood >= 1 || amount <= 0) return;
+        if (amount <= 0f) return;
+        // Fresh splatter postpones fading even when already fully covered.
+        timeSinceBlood = 0f;
+        if (blood >= 1f) return;
         blood = Mathf.Clamp01(blood + amount);
         dirty = true;
     }

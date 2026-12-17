@@ -3,7 +3,7 @@ Shader "WaveProject/Courier Palette Lit"
     Properties
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
-        [PerRendererData] _CourierMask ("Shade, region, blood, flash protection", 2D) = "black" {}
+        [PerRendererData] _CourierMask ("Shade, region + density, blood, flash protection", 2D) = "black" {}
         _Palette ("Outfit colors", 2D) = "white" {}
         [HideInInspector] _MaskTex ("Lighting mask", 2D) = "white" {}
         [HideInInspector] _NormalMap ("Normal", 2D) = "bump" {}
@@ -36,8 +36,9 @@ Shader "WaveProject/Courier Palette Lit"
         half4 Recolor(half4 source, float2 uv)
         {
             half4 data = SAMPLE_TEXTURE2D(_CourierMask, sampler_CourierMask, uv);
-            // Region IDs are spaced 40 bytes apart. Zero protects weapons, skin and outlines.
-            int region = (int)round(data.g * (255.0 / 40.0));
+            // Each region is a multiple of 40 plus a signed density offset (-15 to 15).
+            float regionByte = round(data.g * 255.0);
+            int region = (int)round(regionByte / 40.0);
             if (region == 0) return source;
             float choice = region == 1 ? _Outfit.x : region == 2 ? _Outfit.y :
                            region == 3 ? _Outfit.z : region == 4 ? _Outfit.w : _Boots;
@@ -50,11 +51,17 @@ Shader "WaveProject/Courier Palette Lit"
             // The blue channel gives each stained pixel its own reveal threshold.
             if (data.b < 0.99h && _Blood >= data.b)
             {
-                half3 stain = lerp(half3(.24,.025,.035), half3(.72,.075,.045), data.r);
+                // Density is baked in sprite space so the same patches persist across frames.
+                half density = saturate((regionByte - region * 40.0 + 15.0) / 30.0);
+                // Earlier splashes have more buildup above their reveal threshold.
+                half layers = saturate((_Blood - data.b) * (.55h + density * 1.15h));
+                half3 stain = lerp(half3(.16,.012,.024), half3(.56,.044,.044), data.r);
+                stain *= 1.0h - half3(.61h, .65h, .52h) * layers;
                 #ifndef UNITY_COLORSPACE_GAMMA
                     stain = SRGBToLinear(stain);
                 #endif
-                color = lerp(color, stain, .83h);
+                half opacity = lerp(lerp(.58h, .94h, density), lerp(.98h, 1.0h, density), layers);
+                color = lerp(color, stain, opacity);
             }
             source.rgb = lerp(source.rgb, color, data.a);
             return source;

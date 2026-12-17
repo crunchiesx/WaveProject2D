@@ -131,6 +131,10 @@ MonoBehaviour:
   maximumBloodDistance: 2.5
   fullBloodDistance: 0.5
   closeKillMultiplier: 2
+  enableBloodDecay: 1
+  bloodDecayDelay: 10
+  bloodDecayRate: 0.02
+  minimumBlood: 0
   feet: {fileID: 6883811428701632013}
   shadow: {fileID: 7883811428701632013}
 --- !u!58 &7635877415331475001
