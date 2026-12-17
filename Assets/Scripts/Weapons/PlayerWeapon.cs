@@ -15,8 +15,18 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
     [Header("References")]
     [SerializeField] private Transform weaponFirePoint;
 
-    [Header("Cursor Aim")]
+    [Header("Aim Correction Distances (world units from player)")]
+    [Tooltip("Shoot straight along the barrel inside this radius, before weapon spread.")]
+    [SerializeField, Min(0f)] private float straightShotDistance = 0.75f;
+    [SerializeField, Min(0f)] private float closeAimDistance = 1f;
+    [SerializeField, Min(0f)] private float mediumAimDistance = 2f;
+    [SerializeField, Min(0f)] private float fullAimDistance = 3f;
+
+    [Header("Aim Correction Limits (degrees)")]
+    [SerializeField, Range(0f, 180f)] private float closeAimCorrection = 5f;
+    [SerializeField, Range(0f, 180f)] private float mediumAimCorrection = 15f;
     [SerializeField, Range(0f, 180f)] private float maxAimCorrection = 30f;
+    [Tooltip("Ignore cursor positions this close to the muzzle, in world units.")]
     [SerializeField, Min(0f)] private float aimDeadZone = 0.1f;
 
     private float fireCooldown;
@@ -83,6 +93,28 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
         }
     }
 
+    private void OnValidate()
+    {
+        closeAimDistance = Mathf.Max(closeAimDistance, straightShotDistance + 0.01f);
+        mediumAimDistance = Mathf.Max(mediumAimDistance, closeAimDistance + 0.01f);
+        fullAimDistance = Mathf.Max(fullAimDistance, mediumAimDistance + 0.01f);
+        mediumAimCorrection = Mathf.Min(mediumAimCorrection, maxAimCorrection);
+        closeAimCorrection = Mathf.Min(closeAimCorrection, mediumAimCorrection);
+    }
+
+    private float GetAimLimit(float distance)
+    {
+        if (distance <= straightShotDistance) return 0f;
+        if (distance < closeAimDistance)
+            return Mathf.Lerp(0f, closeAimCorrection,
+                Mathf.InverseLerp(straightShotDistance, closeAimDistance, distance));
+        if (distance < mediumAimDistance)
+            return Mathf.Lerp(closeAimCorrection, mediumAimCorrection,
+                Mathf.InverseLerp(closeAimDistance, mediumAimDistance, distance));
+        return Mathf.Lerp(mediumAimCorrection, maxAimCorrection,
+            Mathf.InverseLerp(mediumAimDistance, fullAimDistance, distance));
+    }
+
     private Quaternion GetShotRotation()
     {
         Camera camera = Camera.main;
@@ -95,11 +127,15 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
         Plane gameplayPlane = new Plane(Vector3.forward, origin);
         if (!gameplayPlane.Raycast(ray, out float distance)) return forward;
 
-        Vector2 toCursor = ray.GetPoint(distance) - origin;
+        // Use the player's center for range so every side-held weapon feels consistent.
+        Vector2 cursor = ray.GetPoint(distance);
+        float limit = GetAimLimit(Vector2.Distance(Player.Instance.transform.position, cursor));
+        Vector2 toCursor = cursor - (Vector2)origin;
+        if (limit <= 0f) return forward;
         if (toCursor.sqrMagnitude <= aimDeadZone * aimDeadZone) return forward;
 
         float angle = Vector2.SignedAngle(weaponFirePoint.up, toCursor);
-        float correction = Mathf.Clamp(angle, -maxAimCorrection, maxAimCorrection);
+        float correction = Mathf.Clamp(angle, -limit, limit);
         return Quaternion.Euler(0f, 0f, correction) * forward;
     }
 

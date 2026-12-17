@@ -51,6 +51,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponTypeSO: {fileID: 11400000, guid: ccd2db52fc3f34a4cbf35f2011726529, type: 2}
   weaponFirePoint: {fileID: 1094427949430651751}
+  straightShotDistance: 0.75
+  closeAimDistance: 1
+  mediumAimDistance: 2
+  fullAimDistance: 3
+  closeAimCorrection: 5
+  mediumAimCorrection: 15
+  maxAimCorrection: 30
+  aimDeadZone: 0.1
 --- !u!114 &4996352935209852393
 MonoBehaviour:
   m_ObjectHideFlags: 0

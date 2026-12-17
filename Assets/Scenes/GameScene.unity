@@ -64352,6 +64352,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 82440194023452567, guid: c0d9f0a9bfe3bd4449fee0c1a75cf51e, type: 3}
+      propertyPath: magnetRadius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2275729431369329278, guid: c0d9f0a9bfe3bd4449fee0c1a75cf51e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
