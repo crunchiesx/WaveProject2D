@@ -112,7 +112,7 @@ public class EnemyAI : MonoBehaviour
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().simulated = false;
 
-        GameManager.Instance.AddEnemyKilled();
+        GameManager.Instance.AddEnemyKilled(transform.position);
 
         int randomTimeToSpawn = UnityEngine.Random.Range(lootSpawnMin, lootSpawnMax + 1);
         SpawnManager.Instance.SpawnLoot(randomTimeToSpawn, lootSpawnChance, transform.position);

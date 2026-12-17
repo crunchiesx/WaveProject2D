@@ -22,6 +22,11 @@ public sealed class PlayerAppearance : MonoBehaviour
     [SerializeField, Range(0, 1)] private float blood;
     [SerializeField, Range(0, 1)] private float perHit = .16f;
     [SerializeField, Range(0, 1)] private float perKill = .045f;
+    [Tooltip("Kills at or beyond this distance in world units add no blood.")]
+    [SerializeField, Min(0f)] private float maximumBloodDistance = 2.5f;
+    [Tooltip("Within this distance the full close kill multiplier applies.")]
+    [SerializeField, Min(0f)] private float fullBloodDistance = .5f;
+    [SerializeField, Min(0f)] private float closeKillMultiplier = 2f;
 
     [Header("Renderers")]
     [SerializeField] private SpriteRenderer feet;
@@ -60,7 +65,11 @@ public sealed class PlayerAppearance : MonoBehaviour
         health.OnDeath -= OnDeath;
     }
 
-    private void OnValidate() => dirty = true;
+    private void OnValidate()
+    {
+        fullBloodDistance = Mathf.Min(fullBloodDistance, maximumBloodDistance);
+        dirty = true;
+    }
 
     private void LateUpdate()
     {
@@ -83,9 +92,15 @@ public sealed class PlayerAppearance : MonoBehaviour
         dirty = true;
     }
 
-    private void OnKill(object sender, EventArgs args)
+    private void OnKill(Vector2 deathPosition)
     {
-        if (!health.IsDead()) AddBlood(perKill);
+        if (health.IsDead() || blood >= 1f) return;
+
+        float distance = Vector2.Distance(transform.position, deathPosition);
+        if (distance >= maximumBloodDistance) return;
+
+        float falloff = Mathf.InverseLerp(fullBloodDistance, maximumBloodDistance, distance);
+        AddBlood(perKill * closeKillMultiplier * (1f - falloff));
     }
 
     private void OnHealthChanged(object sender, EventArgs args)

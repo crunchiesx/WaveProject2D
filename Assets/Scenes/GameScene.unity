@@ -24277,7 +24277,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 519420032}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -24507,8 +24507,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 0.35
-      minScalar: 0.05
+      scalar: 0.15
+      minScalar: 0.025
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -24608,7 +24608,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 200
+    maxNumParticles: 50
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -24640,7 +24640,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 30, y: 20, z: 1}
+    m_Scale: {x: 20, y: 12, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -64352,10 +64352,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 82440194023452567, guid: c0d9f0a9bfe3bd4449fee0c1a75cf51e, type: 3}
-      propertyPath: magnetRadius
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 2275729431369329278, guid: c0d9f0a9bfe3bd4449fee0c1a75cf51e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

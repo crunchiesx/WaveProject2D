@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de7a3732e3830184ba3016172ca3c8f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  magnetRadius: 2
+  magnetRadius: 5
   pullSpeed: 5
   magnetMask:
     serializedVersion: 2
@@ -128,6 +128,9 @@ MonoBehaviour:
   blood: 0
   perHit: 0.16
   perKill: 0.045
+  maximumBloodDistance: 2.5
+  fullBloodDistance: 0.5
+  closeKillMultiplier: 2
   feet: {fileID: 6883811428701632013}
   shadow: {fileID: 7883811428701632013}
 --- !u!58 &7635877415331475001
