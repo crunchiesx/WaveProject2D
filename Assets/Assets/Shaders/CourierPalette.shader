@@ -3,7 +3,7 @@ Shader "WaveProject/Courier Palette Lit"
     Properties
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
-        [PerRendererData] _CourierMask ("Shade, region + density, blood, flash protection", 2D) = "black" {}
+        [PerRendererData] _CourierMask ("Shade, region + reference UV, flash protection", 2D) = "black" {}
         _Palette ("Outfit colors", 2D) = "white" {}
         [HideInInspector] _MaskTex ("Lighting mask", 2D) = "white" {}
         [HideInInspector] _NormalMap ("Normal", 2D) = "bump" {}
@@ -11,6 +11,7 @@ Shader "WaveProject/Courier Palette Lit"
         [PerRendererData] _Outfit ("Hat, jacket, bag, pants", Vector) = (0,0,0,0)
         [PerRendererData] _Boots ("Boots", Float) = 0
         [PerRendererData] _Blood ("Blood", Range(0,1)) = 0
+        [PerRendererData] _BloodMap ("Local blood splashes", 2D) = "black" {}
     }
     SubShader
     {
@@ -26,6 +27,8 @@ Shader "WaveProject/Courier Palette Lit"
         SAMPLER(sampler_Palette);
         TEXTURE2D(_CourierMask);
         SAMPLER(sampler_CourierMask);
+        TEXTURE2D(_BloodMap);
+        SAMPLER(sampler_BloodMap);
         CBUFFER_START(UnityPerMaterial)
             half4 _Color;
             float4 _Outfit;
@@ -36,9 +39,11 @@ Shader "WaveProject/Courier Palette Lit"
         half4 Recolor(half4 source, float2 uv)
         {
             half4 data = SAMPLE_TEXTURE2D(_CourierMask, sampler_CourierMask, uv);
-            // Each region is a multiple of 40 plus a signed density offset (-15 to 15).
-            float regionByte = round(data.g * 255.0);
-            int region = (int)round(regionByte / 40.0);
+            // The point-filtered linear mask doubles as the frame's UV map.
+            // See CourierBloodUVBaker. Region zero protects hands, weapons and outlines.
+            float2 packedUV = round((float2)data.gb * 255.0);
+            float columnPair = packedUV.x + 20.0;
+            int region = (int)floor(columnPair / 40.0);
             if (region == 0) return source;
             float choice = region == 1 ? _Outfit.x : region == 2 ? _Outfit.y :
                            region == 3 ? _Outfit.z : region == 4 ? _Outfit.w : _Boots;
@@ -48,13 +53,19 @@ Shader "WaveProject/Courier Palette Lit"
             if (choice > 0.5)
                 color = SAMPLE_TEXTURE2D(_Palette, sampler_Palette, float2(data.r, (row + 0.5) / 16.0)).rgb;
 
-            // The blue channel gives each stained pixel its own reveal threshold.
-            if (data.b < 0.99h && _Blood >= data.b)
+            half4 mark = 0;
+            if (_Blood > 0)
             {
-                // Density is baked in sprite space so the same patches persist across frames.
-                half density = saturate((regionByte - region * 40.0 + 15.0) / 30.0);
-                // Earlier splashes have more buildup above their reveal threshold.
-                half layers = saturate((_Blood - data.b) * (.55h + density * 1.15h));
+                // G stores 40 column pairs per region. B stores row * 2 + column parity.
+                float rowIndex = floor(packedUV.y * 0.5);
+                float column = (columnPair - region * 40.0) * 2.0 + packedUV.y - rowIndex * 2.0;
+                float2 bloodUV = (float2(column, rowIndex) + 0.5) / 80.0;
+                mark = SAMPLE_TEXTURE2D(_BloodMap, sampler_BloodMap, bloodUV);
+            }
+            if (mark.a > .5h && _Blood >= mark.b)
+            {
+                half density = mark.r;
+                half layers = saturate(mark.g + (_Blood - mark.b) * (.55h + density * 1.15h));
                 half3 stain = lerp(half3(.16,.012,.024), half3(.56,.044,.044), data.r);
                 stain *= 1.0h - half3(.61h, .65h, .52h) * layers;
                 #ifndef UNITY_COLORSPACE_GAMMA

@@ -5,6 +5,7 @@ public class Damageable : MonoBehaviour, IDamageable
 {
     public event EventHandler OnHealthChanged;
     public event EventHandler OnDeath;
+    public Vector2 LastDamagePosition { get; private set; }
 
     [SerializeField] private int maxHealth = 10;
 
@@ -20,6 +21,7 @@ public class Damageable : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
+        LastDamagePosition = damager.position;
         currentHealth = Mathf.Max(currentHealth -= damageProfile.damage, 0);
 
         KnockBack(damageProfile.knockBackPower, damager.up);

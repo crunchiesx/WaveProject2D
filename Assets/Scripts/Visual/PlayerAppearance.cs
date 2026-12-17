@@ -44,31 +44,39 @@ public sealed class PlayerAppearance : MonoBehaviour
     private static readonly int OutfitId = Shader.PropertyToID("_Outfit");
     private static readonly int BootsId = Shader.PropertyToID("_Boots");
     private static readonly int BloodId = Shader.PropertyToID("_Blood");
+    private static readonly int BloodMapId = Shader.PropertyToID("_BloodMap");
+    private CourierBloodMap bloodMap;
+    private SpriteRenderer upper;
     private MaterialPropertyBlock properties;
     private Player player;
     private GameManager game;
     private Damageable health;
     private int previousHealth;
     private float timeSinceBlood;
+    private float syncedBlood;
     private bool dirty;
 
     private void Start()
     {
         properties = new MaterialPropertyBlock();
+        bloodMap = new CourierBloodMap();
         player = GetComponent<Player>();
         health = GetComponent<Damageable>();
         game = GameManager.Instance;
         previousHealth = health.GetCurrentHealth();
-        player.OnCurrentWeaponChange += Refresh;
+        player.OnCurrentWeaponChange += OnWeaponChanged;
         health.OnHealthChanged += OnHealthChanged;
         health.OnDeath += OnDeath;
         if (game) game.OnEnemyKilled += OnKill;
-        Refresh();
+        SyncBloodLevel();
+        bloodMap.Flush();
+        OnWeaponChanged(this, EventArgs.Empty);
     }
 
     private void OnDestroy()
     {
-        if (player) player.OnCurrentWeaponChange -= Refresh;
+        bloodMap?.Dispose();
+        if (player) player.OnCurrentWeaponChange -= OnWeaponChanged;
         if (game) game.OnEnemyKilled -= OnKill;
         if (!health) return;
         health.OnHealthChanged -= OnHealthChanged;
@@ -83,9 +91,24 @@ public sealed class PlayerAppearance : MonoBehaviour
 
     private void LateUpdate()
     {
+        SyncBloodLevel();
         // Scaled time stops during pause. Weapon changes only refresh the renderers.
         UpdateBloodDecay(Time.deltaTime);
+        syncedBlood = blood;
+        bloodMap.Flush();
         if (dirty) Refresh();
+    }
+
+    // Starting values and Inspector edits bypass AddBlood. Only generate missing
+    // coverage on increases. Decreases use the same thresholds as normal decay.
+    private void SyncBloodLevel()
+    {
+        if (blood == syncedBlood) return;
+        if (blood == 0f) bloodMap.Clear();
+        else if (blood > syncedBlood) bloodMap.FillTo(syncedBlood, blood);
+        syncedBlood = blood;
+        timeSinceBlood = 0f;
+        dirty = true;
     }
 
     private void UpdateBloodDecay(float deltaTime)
@@ -113,7 +136,8 @@ public sealed class PlayerAppearance : MonoBehaviour
 
     public void ClearBlood()
     {
-        blood = 0;
+        bloodMap?.Clear();
+        syncedBlood = blood = 0f;
         timeSinceBlood = 0f;
         dirty = true;
     }
@@ -122,17 +146,18 @@ public sealed class PlayerAppearance : MonoBehaviour
     {
         if (health.IsDead()) return;
 
-        float distance = Vector2.Distance(transform.position, deathPosition);
-        if (distance >= maximumBloodDistance) return;
+        Vector2 offset = deathPosition - (Vector2)transform.position;
+        if (offset.sqrMagnitude >= maximumBloodDistance * maximumBloodDistance) return;
 
-        float falloff = Mathf.InverseLerp(fullBloodDistance, maximumBloodDistance, distance);
-        AddBlood(perKill * closeKillMultiplier * (1f - falloff));
+        float falloff = Mathf.InverseLerp(fullBloodDistance, maximumBloodDistance, offset.magnitude);
+        AddBlood(perKill * closeKillMultiplier * (1f - falloff), offset);
     }
 
     private void OnHealthChanged(object sender, EventArgs args)
     {
         int current = health.GetCurrentHealth();
-        if (current < previousHealth) AddBlood(perHit);
+        if (current < previousHealth)
+            AddBlood(perHit, health.LastDamagePosition - (Vector2)transform.position);
         previousHealth = current;
     }
 
@@ -141,22 +166,31 @@ public sealed class PlayerAppearance : MonoBehaviour
         if (shadow) shadow.enabled = false;
     }
 
-    private void AddBlood(float amount)
+    private void AddBlood(float amount, Vector2 worldOffset)
     {
         if (amount <= 0f) return;
+        SyncBloodLevel();
         // Fresh splatter postpones fading even when already fully covered.
         timeSinceBlood = 0f;
-        if (blood >= 1f) return;
+        float before = blood;
         blood = Mathf.Clamp01(blood + amount);
+        syncedBlood = blood;
+        bloodMap.Splash(transform.InverseTransformDirection(worldOffset), amount, before, blood);
         dirty = true;
     }
 
-    private void Refresh(object sender = null, EventArgs args = null)
+    private void OnWeaponChanged(object sender, EventArgs args)
+    {
+        Transform weapon = player.GetCurrentPlayerWeapon();
+        upper = weapon ? weapon.GetComponent<SpriteRenderer>() : null;
+        Refresh();
+    }
+
+    private void Refresh()
     {
         dirty = false;
         Apply(feet);
-        Transform weapon = player.GetCurrentPlayerWeapon();
-        if (weapon) Apply(weapon.GetComponent<SpriteRenderer>());
+        Apply(upper);
     }
 
     private void Apply(SpriteRenderer target)
@@ -166,6 +200,7 @@ public sealed class PlayerAppearance : MonoBehaviour
         properties.SetVector(OutfitId, new Vector4((int)beanie, (int)jacket, (int)bag, (int)pants));
         properties.SetFloat(BootsId, (int)boots);
         properties.SetFloat(BloodId, blood);
+        properties.SetTexture(BloodMapId, bloodMap.Texture);
         target.SetPropertyBlock(properties);
     }
 }
