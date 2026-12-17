@@ -117,7 +117,8 @@ public class PlayerWeapon : MonoBehaviour, IHasProgress
                     bulletTransform.SetPositionAndRotation(weaponFirePoint.position, shotRotation);
 
                     Bullet bullet = bulletTransform.GetComponent<Bullet>();
-                    bullet.FireBullet(weaponTypeSO.bulletSettings, Player.Instance.GetTargetMask());
+                    bullet.FireBullet(weaponTypeSO.bulletSettings, Player.Instance.GetTargetMask(),
+                        Player.Instance.transform.position);
                 }
 
                 SoundManager.Instance.PlaySound

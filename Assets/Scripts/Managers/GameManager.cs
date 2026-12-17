@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public event EventHandler OnGamePaused;
     public event EventHandler OnGameUnPaused;
     public event EventHandler OnStateChanged;
+    public event EventHandler OnEnemyKilled;
 
     public enum GameState
     {
@@ -85,7 +86,11 @@ public class GameManager : MonoBehaviour
         OnStateChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void AddEnemyKilled() => enemiesKilled++;
+    public void AddEnemyKilled()
+    {
+        enemiesKilled++;
+        OnEnemyKilled?.Invoke(this, EventArgs.Empty);
+    }
 
     private void GameInput_OnPausePerformed(object sender, EventArgs e) => TogglePauseGame();
 

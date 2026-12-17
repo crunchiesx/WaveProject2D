@@ -332,7 +332,9 @@ TextureImporter:
     indices:
     edges: []
     weights: []
-    secondaryTextures: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 6e652f7d65c28544ab93f694a2e9a903, type: 3}
+      name: _CourierMask
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
