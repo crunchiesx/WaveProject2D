@@ -334,7 +334,9 @@ TextureImporter:
     indices: 
     edges: []
     weights: []
-    secondaryTextures: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 469e115eb941409489a96c0daa986c26, type: 3}
+      name: _ZombieMask
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:

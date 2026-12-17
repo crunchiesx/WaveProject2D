@@ -77,7 +77,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -157,7 +159,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 96}
       border: {x: 0, y: 96, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -165,7 +167,7 @@ TextureImporter:
       spriteID: 8b9e66d054e049bbbc988c0bc0ffb29a
       internalID: 5334729122713185635
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -179,7 +181,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 96}
       border: {x: 0, y: 96, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -187,7 +189,7 @@ TextureImporter:
       spriteID: 81d52d1f83eb481b8abc9fdf605dae36
       internalID: 5301256644898465739
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -201,7 +203,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 96}
       border: {x: 0, y: 96, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -209,7 +211,7 @@ TextureImporter:
       spriteID: d9d36d2486134a0bb8d925d0713da53e
       internalID: 5004918319590691789
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -223,7 +225,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 48}
       border: {x: 0, y: 48, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -231,7 +233,7 @@ TextureImporter:
       spriteID: 8deaea9a8f2444c9b7a051bbb6dda64d
       internalID: 4611821264286428126
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -245,7 +247,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 48}
       border: {x: 0, y: 48, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -253,7 +255,7 @@ TextureImporter:
       spriteID: 12088d9105414ed5bec02ddc7a694133
       internalID: 4742949361465902654
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -267,7 +269,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 48}
       border: {x: 0, y: 48, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -275,7 +277,7 @@ TextureImporter:
       spriteID: ccd0d53c178b46f68c2846a1a971d9be
       internalID: 5268109833511349749
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -289,7 +291,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -297,7 +299,7 @@ TextureImporter:
       spriteID: 21c2ab66aabb464d8ebaf8bf8b7a7dd5
       internalID: 4800996590445529477
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -311,7 +313,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -319,20 +321,22 @@ TextureImporter:
       spriteID: 26c10d167ed0419ba18929f836b5e4ab
       internalID: 4892367107786829279
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
-    secondaryTextures: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: ba039b29eba448a439d745587a9fbcf5, type: 3}
+      name: _ZombieMask
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
@@ -344,8 +348,8 @@ TextureImporter:
       Zombie_1_Death_05: 5268109833511349749
       Zombie_1_Death_06: 4800996590445529477
       Zombie_1_Death_07: 4892367107786829279
-  mipmapLimitGroupName:
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
