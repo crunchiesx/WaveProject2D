@@ -1,38 +1,21 @@
-using System;
 using TMPro;
 using UnityEngine;
 
-public class GamePlayingTimerUI : MonoBehaviour
+public sealed class GamePlayingTimerUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI gamePlayingTimerText;
+    [SerializeField] private TMP_Text timer;
 
-    private void Start()
+    private int displayedSeconds = -1;
+
+    private void LateUpdate()
     {
-        GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
+        GameManager game = GameManager.Instance;
+        if (game.IsGamePaused()) return;
 
-        Hide();
+        int elapsed = Mathf.FloorToInt(game.GetGamePlayingTimer());
+        if (displayedSeconds == elapsed) return;
+
+        displayedSeconds = elapsed;
+        timer.text = $"{elapsed / 60:00}:{elapsed % 60:00}";
     }
-
-    private void GameManager_OnStateChanged(object sender, EventArgs e)
-    {
-        if (GameManager.Instance.IsGamePlaying())
-        {
-            Show();
-        }
-        else
-        {
-            Hide();
-        }
-    }
-
-    private void Update()
-    {
-        float timer = GameManager.Instance.GetGamePlayingTimer();
-        int minutes = Mathf.FloorToInt(timer / 60f);
-        int seconds = Mathf.FloorToInt(timer % 60f);
-        gamePlayingTimerText.text = string.Format("{0}:{1:00}", minutes, seconds);
-    }
-
-    private void Show() => gameObject.SetActive(true);
-    private void Hide() => gameObject.SetActive(false);
 }

@@ -20,6 +20,7 @@ public sealed class PlayerAppearance : MonoBehaviour
 
     [Header("Blood buildup")]
     [SerializeField, Range(0, 1)] private float blood;
+    public float BloodLevel => blood;
     [SerializeField, Range(0, 1)] private float perHit = .16f;
     [SerializeField, Range(0, 1)] private float perKill = .045f;
     [Tooltip("Kills at or beyond this distance in world units add no blood.")]
