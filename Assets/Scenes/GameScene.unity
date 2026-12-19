@@ -44559,6 +44559,7 @@ MonoBehaviour:
   mainMenuButton: {fileID: 1263625360}
   timeAliveText: {fileID: 1030822535}
   enemiesKilledText: {fileID: 231272773}
+  showDelay: 1
 --- !u!1 &1320041859
 GameObject:
   m_ObjectHideFlags: 0
@@ -60964,6 +60965,44 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffffi
+--- !u!1001 &2109910111
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2136734093}
+    m_Modifications:
+    - target: {fileID: 100290, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100293, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100333, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100373, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100413, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+--- !u!224 &2109910112 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 100001, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
+  m_PrefabInstance: {fileID: 2109910111}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2112277286
 GameObject:
   m_ObjectHideFlags: 0
@@ -63301,24 +63340,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c0d9f0a9bfe3bd4449fee0c1a75cf51e, type: 3}
---- !u!1001 &2109910111
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2136734093}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
---- !u!224 &2109910112 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 100001, guid: c8dd88701d944fff81d874548e8177e5, type: 3}
-  m_PrefabInstance: {fileID: 2109910111}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
