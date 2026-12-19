@@ -71,12 +71,11 @@ public class EnemyAI : MonoBehaviour
             destinationUpdateTimer = 0.5f;
         }
 
-        if (enemyAgent.remainingDistance <= enemyAgent.stoppingDistance && !enemyAgent.pathPending)
+        bool inAttackRange = enemyAgent.remainingDistance <= enemyAgent.stoppingDistance;
+
+        if (inAttackRange && !enemyAgent.pathPending && !isAttacking)
         {
-            if (!isAttacking)
-            {
-                StartCoroutine(AttackTarget());
-            }
+            StartCoroutine(AttackTarget());
         }
     }
 
@@ -84,6 +83,7 @@ public class EnemyAI : MonoBehaviour
     {
         isAttacking = true;
         enemyAgent.isStopped = true;
+
         OnEnemyAttack?.Invoke(this, EventArgs.Empty);
 
         yield return new WaitForSeconds(attackCooldown);
@@ -100,6 +100,19 @@ public class EnemyAI : MonoBehaviour
 
     private void EnemyDamageable_OnDeath(object sender, EventArgs e)
     {
+        StopMovementAndCollisions();
+
+        GameManager.Instance.AddEnemyKilled(transform.position);
+
+        int lootCount = UnityEngine.Random.Range(lootSpawnMin, lootSpawnMax + 1);
+        SpawnManager.Instance.SpawnLoot(lootCount, lootSpawnChance, transform.position);
+        SpawnManager.Instance.RemoveEnemyFromList(transform);
+
+        enabled = false;
+    }
+
+    private void StopMovementAndCollisions()
+    {
         StopAllCoroutines();
 
         if (TryGetComponent(out AgentOverride2d navigation))
@@ -107,18 +120,11 @@ public class EnemyAI : MonoBehaviour
             navigation.StopAllCoroutines();
             navigation.enabled = false;
         }
+
         enemyAgent.enabled = false;
 
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().simulated = false;
-
-        GameManager.Instance.AddEnemyKilled(transform.position);
-
-        int randomTimeToSpawn = UnityEngine.Random.Range(lootSpawnMin, lootSpawnMax + 1);
-        SpawnManager.Instance.SpawnLoot(randomTimeToSpawn, lootSpawnChance, transform.position);
-        SpawnManager.Instance.RemoveEnemyFromList(transform);
-
-        enabled = false;
     }
 
     public void AttackTargetBox()
@@ -136,6 +142,8 @@ public class EnemyAI : MonoBehaviour
     }
 
     public void SetTarget(Transform target) => this.target = target;
+
     public bool IsMoving() => enemyAgent.isActiveAndEnabled && enemyAgent.velocity.sqrMagnitude > 0.01f;
+
     public void DestroyEnemy() => Destroy(gameObject);
 }

@@ -21,6 +21,7 @@ public class PlayerVisual : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         weapon = GetComponent<PlayerWeapon>();
+
         player = Player.Instance;
         health = player.GetPlayerDamageable();
     }
@@ -28,9 +29,11 @@ public class PlayerVisual : MonoBehaviour
     private void OnEnable()
     {
         previousHealth = health.GetCurrentHealth();
+
         weapon.OnWeaponShoot += HandleShoot;
         health.OnHealthChanged += HandleHealthChanged;
         health.OnDeath += HandleDeath;
+
         animator.SetBool(Dead, health.IsDead());
     }
 
@@ -46,8 +49,11 @@ public class PlayerVisual : MonoBehaviour
         if (health.IsDead()) return;
 
         animator.SetBool(Reloading, weapon.IsReloading);
+
         if (weapon.IsReloading)
+        {
             animator.SetFloat(ReloadProgress, weapon.ReloadProgress);
+        }
     }
 
     private void HandleShoot(object sender, EventArgs e)
@@ -58,6 +64,7 @@ public class PlayerVisual : MonoBehaviour
     private void HandleHealthChanged(object sender, EventArgs e)
     {
         int currentHealth = health.GetCurrentHealth();
+
         if (currentHealth < previousHealth && !health.IsDead())
         {
             animator.SetTrigger(Hit);

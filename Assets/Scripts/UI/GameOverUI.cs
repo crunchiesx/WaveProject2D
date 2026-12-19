@@ -21,6 +21,7 @@ public class GameOverUI : MonoBehaviour
         {
             SceneLoader.LoadScene(SceneLoader.Scene.GameScene);
         });
+
         mainMenuButton.onClick.AddListener(() =>
         {
             SceneLoader.LoadScene(SceneLoader.Scene.MainMenuScene);
@@ -42,6 +43,7 @@ public class GameOverUI : MonoBehaviour
             return;
         }
 
+        // Delay only the panel while the death animation finishes.
         await Awaitable.WaitForSecondsAsync(showDelay, destroyCancellationToken);
 
         if (!GameManager.Instance.IsGameOver()) return;

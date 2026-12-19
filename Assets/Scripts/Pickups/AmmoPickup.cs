@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class AmmoPickup : BasePickup
 {
@@ -22,7 +21,8 @@ public class AmmoPickup : BasePickup
     {
         WeaponManager.WeaponData weaponData = WeaponManager.Instance.GetWeaponData(weaponTypeSO.weaponType);
 
-        weaponData.totalAmmoCount = Mathf.Min(weaponData.totalAmmoCount + Random.Range(ammoToGiveMin, ammoToGiveMax + 1), 999);
+        int ammoToGive = Random.Range(ammoToGiveMin, ammoToGiveMax + 1);
+        weaponData.totalAmmoCount = Mathf.Min(weaponData.totalAmmoCount + ammoToGive, 999);
 
         WeaponManager.Instance.SetWeaponData(weaponTypeSO.weaponType, weaponData);
 

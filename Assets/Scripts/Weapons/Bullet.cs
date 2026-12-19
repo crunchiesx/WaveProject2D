@@ -12,6 +12,7 @@ public class Bullet : MonoBehaviour
     private float randomBulletLifeTime;
     private Rigidbody2D bulletRb;
     private LayerMask hitMask;
+
     private readonly RaycastHit2D[] barrelHit = new RaycastHit2D[1];
 
     private void Awake()
@@ -33,18 +34,23 @@ public class Bullet : MonoBehaviour
         bulletRb.linearVelocity = Vector2.zero;
         bulletRb.angularVelocity = 0f;
 
+        if (TryHitAlongBarrel(shooterPosition)) return;
+
+        bulletRb.AddForce(transform.up * randomBulletSpeed, ForceMode2D.Impulse);
+    }
+
+    private bool TryHitAlongBarrel(Vector2 shooterPosition)
+    {
         // The muzzle can already be inside or past a close target. Resolve the
         // first solid contact before launching, using the same damage path.
         var filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(hitMask);
-        if (Physics2D.Linecast(shooterPosition, transform.position, filter, barrelHit) > 0)
-        {
-            transform.position = barrelHit[0].point;
-            Impact(barrelHit[0].collider.gameObject);
-            return;
-        }
 
-        bulletRb.AddForce(transform.up * randomBulletSpeed, ForceMode2D.Impulse);
+        if (Physics2D.Linecast(shooterPosition, transform.position, filter, barrelHit) == 0) return false;
+
+        transform.position = barrelHit[0].point;
+        Impact(barrelHit[0].collider.gameObject);
+        return true;
     }
 
     private void Update()
@@ -64,8 +70,11 @@ public class Bullet : MonoBehaviour
 
     private void HideObject(Transform impactPrefab)
     {
-        Transform ImpactTransform = Instantiate(impactPrefab, transform.position, Quaternion.identity);
-        Destroy(ImpactTransform.gameObject, impactPrefab.GetComponent<Animator>().runtimeAnimatorController.animationClips[0].length);
+        Transform impact = Instantiate(impactPrefab, transform.position, Quaternion.identity);
+        Animator animator = impactPrefab.GetComponent<Animator>();
+        float duration = animator.runtimeAnimatorController.animationClips[0].length;
+
+        Destroy(impact.gameObject, duration);
         gameObject.SetActive(false);
     }
 
@@ -79,9 +88,10 @@ public class Bullet : MonoBehaviour
         this.hitMask = hitMask;
     }
 
-    void OnCollisionEnter2D(Collision2D other)
+    private void OnCollisionEnter2D(Collision2D other)
     {
         if (!gameObject.activeSelf || ((1 << other.gameObject.layer) & hitMask) == 0) return;
+
         Impact(other.gameObject);
     }
 

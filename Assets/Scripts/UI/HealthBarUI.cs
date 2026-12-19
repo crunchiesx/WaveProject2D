@@ -31,6 +31,7 @@ public sealed class HealthBarUI : MonoBehaviour
         healthBar = new HUDBrushFill(healthPaint);
 
         health.OnHealthChanged += OnHealthChanged;
+
         RefreshHealth();
     }
 

@@ -1,11 +1,11 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
     public static Player Instance { get; private set; }
+
     public bool IsMoving { get; private set; }
     public bool IsMovingBackward { get; private set; }
     public bool IsStrafing { get; private set; }
@@ -54,6 +54,7 @@ public class Player : MonoBehaviour
 
         bool wasMoving = IsMoving;
         IsMoving = MoveDirection.magnitude > 0.1f;
+
         if (!IsMoving)
         {
             IsMovingBackward = false;
@@ -61,15 +62,34 @@ public class Player : MonoBehaviour
             return;
         }
 
+        UpdateMovementState(wasMoving);
+
+        float distance = moveSpeed * GetSpeedMultiplier() * Time.fixedDeltaTime;
+        playerRb.MovePosition(playerRb.position + distance * MoveDirection);
+    }
+
+    private void UpdateMovementState(bool wasMoving)
+    {
         float forwardDot = Vector2.Dot(MoveDirection, transform.up);
         float sideDot = Vector2.Dot(MoveDirection, transform.right);
-        // Keep speed and gait stable near diagonals while the player turns.
-        float threshold = wasMoving ? (IsStrafing ? -0.1f : 0.1f) : 0f;
+
+        // Require a small direction change before switching gait near a diagonal.
+        float threshold = 0f;
+        if (wasMoving)
+        {
+            threshold = IsStrafing ? -0.1f : 0.1f;
+        }
+
         IsStrafing = Mathf.Abs(sideDot) - Mathf.Abs(forwardDot) > threshold;
         IsMovingBackward = !IsStrafing && forwardDot < 0f;
+    }
 
-        float speedMultiplier = IsStrafing ? 0.75f : IsMovingBackward ? 0.5f : 1f;
-        playerRb.MovePosition(playerRb.position + moveSpeed * speedMultiplier * Time.fixedDeltaTime * MoveDirection);
+    private float GetSpeedMultiplier()
+    {
+        if (IsStrafing) return 0.75f;
+        if (IsMovingBackward) return 0.5f;
+
+        return 1f;
     }
 
     private void HandlePlayerRotation()
@@ -85,17 +105,13 @@ public class Player : MonoBehaviour
     {
         if (playerDamageable.IsDead()) return;
 
-        if (currentPlayerWeapon.GetComponent<PlayerWeapon>().GetWeaponTypeSO().weaponType != weaponTypeSO.weaponType)
-        {
-            Transform playerWeapon = currentPlayerWeapon;
-            Transform newWeaponTransform = Instantiate(weaponTypeSO.weaponGameObject.transform, transform);
+        PlayerWeapon previousWeapon = currentPlayerWeapon.GetComponent<PlayerWeapon>();
+        if (previousWeapon.GetWeaponTypeSO().weaponType == weaponTypeSO.weaponType) return;
 
-            currentPlayerWeapon = newWeaponTransform;
+        currentPlayerWeapon = Instantiate(weaponTypeSO.weaponGameObject.transform, transform);
+        previousWeapon.DestroyWeapon();
 
-            playerWeapon.GetComponent<PlayerWeapon>().DestroyWeapon();
-
-            OnCurrentWeaponChange?.Invoke(this, EventArgs.Empty);
-        }
+        OnCurrentWeaponChange?.Invoke(this, EventArgs.Empty);
     }
 
     private void Damageable_OnDeath(object sender, EventArgs e)

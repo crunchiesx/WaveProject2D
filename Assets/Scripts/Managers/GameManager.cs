@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
     public event EventHandler OnGamePaused;
     public event EventHandler OnGameUnPaused;
     public event EventHandler OnStateChanged;
+
+    // The death position determines how much blood reaches the player.
     public event Action<Vector2> OnEnemyKilled;
 
     public enum GameState
@@ -89,6 +91,7 @@ public class GameManager : MonoBehaviour
     public void AddEnemyKilled(Vector2 deathPosition)
     {
         enemiesKilled++;
+
         OnEnemyKilled?.Invoke(deathPosition);
     }
 

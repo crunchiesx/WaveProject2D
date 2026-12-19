@@ -10,9 +10,11 @@ public sealed class GamePlayingTimerUI : MonoBehaviour
     private void LateUpdate()
     {
         GameManager game = GameManager.Instance;
+
         if (game.IsGamePaused()) return;
 
         int elapsed = Mathf.FloorToInt(game.GetGamePlayingTimer());
+
         if (displayedSeconds == elapsed) return;
 
         displayedSeconds = elapsed;

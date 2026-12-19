@@ -35,6 +35,7 @@ public class EnemyVisual : MonoBehaviour
     private void Damageable_OnHealthChanged(object sender, EventArgs e)
     {
         if (damageable.IsDead()) return;
+
         animator.SetTrigger(ENEMY_HIT_HASH);
     }
 
@@ -46,11 +47,14 @@ public class EnemyVisual : MonoBehaviour
     private void Damageable_OnDeath(object sender, EventArgs e)
     {
         sprite.sortingOrder = 0;
+
         animator.ResetTrigger(ENEMY_HIT_HASH);
         animator.ResetTrigger(ENEMY_ATTACK_HASH);
         animator.SetTrigger(ENEMY_DEATH_HASH);
     }
 
+    // Called by the attack and death animation clips.
     public void OnAnimationHit() => enemyAI.AttackTargetBox();
+
     public void OnAnimationDeath() => enemyAI.DestroyEnemy();
 }

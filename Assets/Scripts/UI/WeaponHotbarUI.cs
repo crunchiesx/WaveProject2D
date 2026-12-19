@@ -36,10 +36,11 @@ public sealed class WeaponHotbarUI : MonoBehaviour
     private HUDBrushFill reloadBar;
 
     private int previousAmmo = -1;
+    private float pulseTimeRemaining;
+
     private RectTransform selectedCard;
     private Vector2 cardRestPosition;
     private float liftTimeRemaining;
-    private float pulseTimeRemaining;
 
     private void Start()
     {
@@ -183,6 +184,7 @@ public sealed class WeaponHotbarUI : MonoBehaviour
         }
 
         previousAmmo = count;
+
         magazine.SetText("{0}/{1}", (float)count, weapon.weaponSettings.fullMagazineAmmoCount);
         magazine.color = count == 0 ? EmptyAmmoColor : NormalAmmoColor;
 
