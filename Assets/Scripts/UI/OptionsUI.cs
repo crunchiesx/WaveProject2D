@@ -26,6 +26,7 @@ public class OptionsUI : MonoBehaviour
     [Space]
     [SerializeField] private Transform resolutionUI;
     [SerializeField] private Transform fullscreenUI;
+    [SerializeField] private RectTransform journalPage;
 
     private Action closeAction;
 
@@ -59,6 +60,8 @@ public class OptionsUI : MonoBehaviour
         {
             resolutionUI.gameObject.SetActive(false);
             fullscreenUI.gameObject.SetActive(false);
+            CoverUnavailableLabel(320);
+            CoverUnavailableLabel(487);
         }
 
         SetFramerateDropdown();
@@ -67,6 +70,28 @@ public class OptionsUI : MonoBehaviour
         SetSoundSliderValue();
         SetFPSDisplayToggle();
         SetAutoReloadToggle();
+    }
+
+    // WebGL controls the screen size. Cover the two printed labels with blank grid paper.
+    private void CoverUnavailableLabel(float y)
+    {
+        GameObject patch = new("Blank grid", typeof(RectTransform), typeof(RawImage));
+        patch.layer = journalPage.gameObject.layer;
+        RawImage image = patch.GetComponent<RawImage>();
+        image.rectTransform.SetParent(journalPage, false);
+        image.rectTransform.anchoredPosition = new Vector2(198, 512 - y);
+        image.rectTransform.sizeDelta = new Vector2(257, 66);
+        image.texture = journalPage.GetComponent<RawImage>().texture;
+        image.uvRect = new Rect(1100f / 1536, (1024 - y - 33) / 1024, 257f / 1536, 66f / 1024);
+        image.raycastTarget = false;
+    }
+
+    private void OnRectTransformDimensionsChange()
+    {
+        if (journalPage && isActiveAndEnabled)
+        {
+            JournalBook.FitSpread(journalPage, ((RectTransform)transform).rect.size);
+        }
     }
 
     private void GameManager_OnGameUnPaused(object sender, EventArgs e)
@@ -172,6 +197,8 @@ public class OptionsUI : MonoBehaviour
     {
         this.closeAction = closeAction;
         gameObject.SetActive(true);
+        JournalBook.FitSpread(journalPage, ((RectTransform)transform).rect.size);
+        musicVolumeSlider.Select();
     }
 
     private void Hide()

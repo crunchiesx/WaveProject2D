@@ -15,8 +15,14 @@ public class GameOverUI : MonoBehaviour
     [Space]
     [SerializeField, Min(0f)] private float showDelay = 1f;
 
+    [Header("Journal")]
+    [SerializeField] private JournalBook journal;
+    [SerializeField] private AudioClip pageTurn;
+
     private void Awake()
     {
+        journal.Initialize(pageTurn);
+
         restartButton.onClick.AddListener(() =>
         {
             SceneLoader.LoadScene(SceneLoader.Scene.GameScene);
@@ -62,6 +68,13 @@ public class GameOverUI : MonoBehaviour
         enemiesKilledText.text = GameManager.Instance.GetEnemiesKilled().ToString();
     }
 
-    private void Show() => gameObject.SetActive(true);
+    private void Update() => journal.Tick();
+
+    private void Show()
+    {
+        gameObject.SetActive(true);
+        journal.Open(restartButton);
+    }
+
     private void Hide() => gameObject.SetActive(false);
 }

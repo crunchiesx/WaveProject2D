@@ -4,50 +4,72 @@ using UnityEngine;
 
 public class CountdownToStartUI : MonoBehaviour
 {
-    private const string NUMBER_POPUP = "NumberPopup";
-
     [SerializeField] private TextMeshProUGUI countdownTimerText;
 
-    private Animator animator;
-    private int previousCountdownNumber = default;
+    private const float FlipDuration = 0.25f;
+
+    private RectTransform note;
+    private int targetNumber;
+    private int visibleNumber;
+    private float elapsed;
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();
+        note = (RectTransform)transform;
     }
 
     private void Start()
     {
         GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
-
-        Hide();
-    }
-
-    private void Update()
-    {
-        int countdownNumber = Mathf.CeilToInt(GameManager.Instance.GetCountdownToStartTimer());
-
-        countdownTimerText.text = countdownNumber.ToString();
-
-        if (previousCountdownNumber != countdownNumber)
-        {
-            previousCountdownNumber = countdownNumber;
-            animator.SetTrigger(NUMBER_POPUP);
-        }
+        gameObject.SetActive(false);
     }
 
     private void GameManager_OnStateChanged(object sender, EventArgs e)
     {
-        if (GameManager.Instance.IsCountdownToStartActive())
+        bool counting = GameManager.Instance.IsCountdownToStartActive();
+        gameObject.SetActive(counting);
+
+        if (counting)
         {
-            Show();
-        }
-        else
-        {
-            Hide();
+            visibleNumber = 0;
+            TurnPage(CurrentNumber());
         }
     }
 
-    private void Show() => gameObject.SetActive(true);
-    private void Hide() => gameObject.SetActive(false);
+    private static int CurrentNumber()
+    {
+        return Mathf.Max(1, Mathf.CeilToInt(GameManager.Instance.GetCountdownToStartTimer()));
+    }
+
+    private void TurnPage(int number)
+    {
+        targetNumber = number;
+        elapsed = visibleNumber == 0 ? FlipDuration * 0.5f : 0;
+        AnimateNote();
+    }
+
+    private void Update()
+    {
+        int number = CurrentNumber();
+        if (number != targetNumber) TurnPage(number);
+        if (elapsed >= FlipDuration) return;
+
+        elapsed += Time.deltaTime;
+        AnimateNote();
+    }
+
+    private void AnimateNote()
+    {
+        float progress = Mathf.Clamp01(elapsed / FlipDuration);
+
+        // Swap the ink only when the page is edge-on at the rings.
+        if (progress >= 0.5f && visibleNumber != targetNumber)
+        {
+            visibleNumber = targetNumber;
+            countdownTimerText.SetText("{0}", (float)visibleNumber);
+        }
+
+        float height = Mathf.Abs(Mathf.Cos(progress * Mathf.PI));
+        note.localScale = new Vector3(1 + (1 - height) * 0.06f, height, 1);
+    }
 }

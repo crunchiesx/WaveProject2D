@@ -18,8 +18,24 @@ public class PauseUI : MonoBehaviour
     [Header("References")]
     [SerializeField] private OptionsUI optionsUI;
 
+    [Header("Journal")]
+    [SerializeField] private JournalBook journal;
+    [SerializeField] private AudioClip pageTurn;
+    [SerializeField] private Texture2D stains;
+
+    private RawImage cheek;
+    private RawImage scarf;
+    private RawImage shoulder;
+
     private void Awake()
     {
+        journal.Initialize(pageTurn);
+
+        cheek = AddStain("Cheek", -348, 104, 72);
+        scarf = AddStain("Scarf", -340, 42, 154);
+        shoulder = AddStain("Shoulder", -491, -193, 300);
+        scarf.rectTransform.localRotation = Quaternion.Euler(0, 0, -68);
+
         resumeButton.onClick.AddListener(() =>
         {
             GameManager.Instance.TogglePauseGame();
@@ -30,8 +46,7 @@ public class PauseUI : MonoBehaviour
         });
         optionsButton.onClick.AddListener(() =>
         {
-            Hide();
-            optionsUI.Show(Show);
+            journal.TurnToOptions(OpenOptions);
         });
         mainMenuButton.onClick.AddListener(() =>
         {
@@ -52,9 +67,30 @@ public class PauseUI : MonoBehaviour
         else
         {
             exitButton.gameObject.SetActive(false);
-            RectTransform rt = mainMenuButton.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(250f, rt.sizeDelta.y);
+            journal.CoverExit();
         }
+    }
+
+    private void OpenOptions()
+    {
+        Hide();
+        optionsUI.Show(Show);
+    }
+
+    private RawImage AddStain(string label, float x, float y, float size)
+    {
+        Rect stain = new Rect(944f / 1254, 24f / 1254, 286f / 1254, 290f / 1254);
+        return journal.Overlay(label, stains, stain, new Vector2(x, y), Vector2.one * size);
+    }
+
+    private void UpdatePortrait()
+    {
+        Damageable health = Player.Instance.GetPlayerDamageable();
+        float ratio = (float)health.GetCurrentHealth() / Mathf.Max(1, health.GetMaxHealth());
+
+        cheek.enabled = ratio <= 0.75f;
+        scarf.enabled = ratio <= 0.5f;
+        shoulder.enabled = ratio <= 0.25f;
     }
 
     private void Start()
@@ -68,6 +104,14 @@ public class PauseUI : MonoBehaviour
     private void GameManager_OnGamePaused(object sender, EventArgs e) => Show();
     private void GameManager_OnGameUnPaused(object sender, EventArgs e) => Hide();
 
-    private void Show() => gameObject.SetActive(true);
+    private void Update() => journal.Tick();
+
+    private void Show()
+    {
+        gameObject.SetActive(true);
+        UpdatePortrait();
+        journal.Open(resumeButton);
+    }
+
     private void Hide() => gameObject.SetActive(false);
 }
